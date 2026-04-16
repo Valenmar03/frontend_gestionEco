@@ -44,7 +44,7 @@ export default function ExpensesCategoryChart({ expenses }: Props) {
                tick={{ fontSize: 12 }}
                width={100}
             />
-            <Tooltip formatter={(v: number) => formatCurrency(v)} />
+            <Tooltip formatter={(v) => formatCurrency(Number(v ?? 0))} />
             <Bar dataKey="value" name="Monto" radius={[0, 4, 4, 0]}>
                {data.map((_, i) => (
                   <Cell key={i} fill={COLORS[i % COLORS.length]} />

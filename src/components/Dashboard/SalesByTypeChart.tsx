@@ -43,7 +43,7 @@ export default function SalesByTypeChart({ salesByType }: Props) {
                ))}
             </Pie>
             <Tooltip
-               formatter={(value: number) => formatCurrency(value)}
+               formatter={(value) => formatCurrency(Number(value ?? 0))}
                labelFormatter={(label) => `${label}`}
             />
             <Legend

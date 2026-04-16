@@ -48,7 +48,7 @@ export default function SalesAnalyticsChart({ salesByType }: Props) {
                tick={{ fontSize: 11 }}
                width={48}
             />
-            <Tooltip formatter={(v: number) => formatCurrency(v)} />
+            <Tooltip formatter={(v) => formatCurrency(Number(v ?? 0))} />
             <Legend wrapperStyle={{ fontSize: 12 }} />
             <Bar dataKey="Bruto" fill="#4a7c30" radius={[4, 4, 0, 0]} />
             <Bar dataKey="Neto" fill="#6b21a8" radius={[4, 4, 0, 0]} />
