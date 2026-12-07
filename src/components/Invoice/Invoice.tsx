@@ -79,6 +79,13 @@ const styles = StyleSheet.create({
 });
 
 export default function InvoicePDF({ sale }: { sale: Sale }) {
+   const discountAmount = sale.subtotal.gross * ((sale.discount ?? 0) / 100);
+   // El IVA sale del total guardado, así cierra tanto en ventas nuevas
+   // (IVA sobre el precio con descuento) como en las viejas.
+   const ivaAmount = sale.iva
+      ? sale.total.gross - (sale.subtotal.gross - discountAmount)
+      : 0;
+
    return (
       <Document>
          <Page size="A4" style={styles.page}>
@@ -139,20 +146,16 @@ export default function InvoicePDF({ sale }: { sale: Sale }) {
                   <Text>SUBTOTAL</Text>
                   <Text>{formatCurrency(sale.subtotal.gross)}</Text>
                </View>
+               {sale.discount > 0 && (
+                  <View style={styles.totalRow}>
+                     <Text>Descuento - {sale.discount}%</Text>
+                     <Text>- {formatCurrency(discountAmount)}</Text>
+                  </View>
+               )}
                {sale.iva && (
                   <View style={styles.totalRow}>
                      <Text>IVA 21%</Text>
-                     <Text>{formatCurrency(sale.subtotal.gross * 0.21)}</Text>
-                  </View>
-               )}
-               {sale.discount && (
-                  <View style={styles.totalRow}>
-                     <Text>Descuento - {sale.discount}%</Text>
-                     <Text>
-                        {formatCurrency(
-                           sale.subtotal.gross * (sale.discount / 100)
-                        )}
-                     </Text>
+                     <Text>{formatCurrency(ivaAmount)}</Text>
                   </View>
                )}
                <View style={[styles.totalRow, { borderBottomWidth: 0 }]}>
