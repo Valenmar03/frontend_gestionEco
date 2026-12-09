@@ -3,7 +3,7 @@ import { useLocation, useNavigate, useParams } from "react-router-dom";
 import { getSaleById } from "../../api/SalesAPI";
 import Spinner from "../Spinner";
 import { formatCurrency, formatDate, translateType } from "../../helpers";
-import { channelBadge } from "./SalesCard";
+import { channelBadge } from "./channelBadge";
 import { PrinterIcon } from "@heroicons/react/20/solid";
 import Invoice from "../Invoice/Invoice";
 import { PDFDownloadLink } from "@react-pdf/renderer";

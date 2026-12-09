@@ -1,6 +1,6 @@
 import { Link } from "react-router-dom";
 import type { Sale } from "../../types";
-import { channelBadge } from "../Sales/SalesCard";
+import { channelBadge } from "../Sales/channelBadge";
 import { formatCurrency, formatDate, translateType } from "../../helpers";
 
 type Props = { sales: Sale[] };

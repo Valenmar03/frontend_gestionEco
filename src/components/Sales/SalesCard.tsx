@@ -1,12 +1,8 @@
 import { Link, useNavigate } from "react-router-dom";
 import { formatCurrency, formatDate, translateType } from "../../helpers";
 import { Sale } from "../../types";
+import { channelBadge } from "./channelBadge";
 
-export const channelBadge: Record<Sale["type"], string> = {
-   wholesale: "bg-vida-loca-50 text-vida-loca-800 ring-vida-loca-700/15",
-   retail: "bg-sapphire-50 text-sapphire-800 ring-sapphire-700/15",
-   mercadoLibre: "bg-amber-50 text-amber-800 ring-amber-600/20",
-};
 
 /** Fila de la tabla de ventas: toda la fila lleva al detalle. */
 export default function SalesCard({ sale }: { sale: Sale }) {
