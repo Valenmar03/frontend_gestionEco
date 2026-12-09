@@ -46,7 +46,7 @@ export default function RecentSales({ sales }: Props) {
                      <td className="num font-medium text-stone-900">
                         {formatCurrency(sale.total.gross)}
                      </td>
-                     <td className="num text-stone-500">{formatDate(sale.createdAt)}</td>
+                     <td className="num text-stone-500">{formatDate(sale.fecha)}</td>
                   </tr>
                ))}
             </tbody>

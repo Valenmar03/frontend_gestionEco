@@ -9,6 +9,8 @@ type SalesFormFieldsProps = {
    setIva: React.Dispatch<React.SetStateAction<boolean>>;
    setDto: React.Dispatch<React.SetStateAction<number>>;
    setType: React.Dispatch<React.SetStateAction<SaleType>>;
+   fecha: string;
+   setFecha: React.Dispatch<React.SetStateAction<string>>;
    errors: { client: string; dto: string; type: string };
 };
 
@@ -17,6 +19,8 @@ export default function SalesFormFields({
    setIva,
    setDto,
    setType,
+   fecha,
+   setFecha,
    errors,
 }: SalesFormFieldsProps) {
    const { data: clients } = useQuery({
@@ -82,7 +86,19 @@ export default function SalesFormFields({
          </div>
 
          <div className="xl:col-span-6">
-            <fieldset className="grid grid-cols-2 md:grid-cols-3 gap-4">
+            <fieldset className="grid grid-cols-2 md:grid-cols-4 gap-4">
+               <div className="col-span-2 md:col-span-1 flex flex-col gap-1.5">
+                  <label htmlFor="fecha" className="field-label">
+                     Fecha de venta
+                  </label>
+                  <input
+                     type="date"
+                     id="fecha"
+                     className="field"
+                     value={fecha}
+                     onChange={(e) => setFecha(e.target.value)}
+                  />
+               </div>
                <div className="flex flex-col gap-1.5">
                   <label
                      htmlFor="iva"

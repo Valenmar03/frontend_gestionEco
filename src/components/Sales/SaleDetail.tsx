@@ -54,7 +54,7 @@ export default function SaleDetail() {
                         </span>
                      </div>
                      <p className="mt-1 text-sm text-stone-500 tabular-nums">
-                        {formatDate(sale.createdAt)}
+                        {formatDate(sale.fecha)}
                      </p>
                   </div>
                   <div className="flex flex-col-reverse gap-2 sm:flex-row">
