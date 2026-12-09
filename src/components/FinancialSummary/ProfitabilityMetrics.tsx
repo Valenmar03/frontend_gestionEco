@@ -17,14 +17,14 @@ type MetricProps = {
 
 function Metric({ label, value, sub, highlight = "neutral" }: MetricProps) {
    const color =
-      highlight === "green" ? "text-green-600" :
-      highlight === "red"   ? "text-red-600" :
-      "text-gray-800";
+      highlight === "green" ? "text-vida-loca-800" :
+      highlight === "red"   ? "text-red-700" :
+      "text-stone-800";
    return (
-      <div className="bg-gray-50 rounded-lg p-4 flex flex-col gap-1">
-         <p className="text-xs text-gray-500 uppercase tracking-wide">{label}</p>
-         <p className={`text-xl font-bold ${color}`}>{value}</p>
-         {sub && <p className="text-xs text-gray-400">{sub}</p>}
+      <div className="bg-stone-50 rounded-lg p-4 flex flex-col gap-1">
+         <p className="text-sm text-stone-500">{label}</p>
+         <p className={`text-xl font-semibold tabular-nums ${color}`}>{value}</p>
+         {sub && <p className="text-xs text-stone-500">{sub}</p>}
       </div>
    );
 }

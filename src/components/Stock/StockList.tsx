@@ -3,7 +3,9 @@ import { Product } from "../../types";
 import ModalComponent from "../ModalComponent";
 import StockCard from "./StockCard";
 import { useEffect, useMemo, useState } from "react";
-import { MagnifyingGlassIcon, XMarkIcon } from "@heroicons/react/20/solid";
+import SearchInput from "../ui/SearchInput";
+import ModalHeader from "../ui/ModalHeader";
+import EmptyRow from "../ui/EmptyRow";
 import IndividualStockForm from "./IndividualStockForm";
 
 export default function StockList({ data }: { data: Product[] }) {
@@ -38,53 +40,64 @@ export default function StockList({ data }: { data: Product[] }) {
       [data, search]
    );
 
+   const lowCount = (data ?? []).filter((p) => p.stock < 10).length;
+
    return (
       <>
-         <div className="flex items-center mb-2 divide-x-2 divide-gray-300 mt-10 justify-end">
-            <input
-               type="text"
-               className=" bg-gray-200 p-3 rounded-l-md"
-               value={search}
-               onChange={(e) => setSearch(e.target.value)}
-               placeholder="Busqueda por producto"
-            />
-            <MagnifyingGlassIcon className="size-12 text-gray-500 bg-gray-200 p-2 rounded-r-md" />
-         </div>
-         <div className="w-full overflow-x-auto">
-            <table className="min-w-[700px] sm:min-w-full text-lg text-left">
-               <thead className="bg-gray-100 text-xl">
-                  <tr>
-                     <th className="px-4 py-2">Producto</th>
-                     <th className="px-4 py-2">Stock</th>
-                     <th className="px-4 py-2 hidden md:table-cell">Estado</th>
-                     <th className="px-4 py-2">Acciones</th>
-                  </tr>
-               </thead>
-               <tbody>
-                  {data ? (
-                     filteredProducts!.map((product) => (
-                        <StockCard key={product._id} {...product} />
-                     ))
-                  ) : (
-                     <p>No hay productos</p>
+         <div className="panel overflow-hidden">
+            <div className="flex flex-col gap-3 border-b border-stone-200 p-4 sm:flex-row sm:items-center sm:justify-between">
+               <p className="text-sm text-stone-500">
+                  {filteredProducts.length} productos
+                  {lowCount > 0 && (
+                     <>
+                        {" · "}
+                        <span className="font-medium text-amber-700">
+                           {lowCount} con poco stock o agotados
+                        </span>
+                     </>
                   )}
-               </tbody>
-            </table>
+               </p>
+               <SearchInput
+                  value={search}
+                  onChange={setSearch}
+                  placeholder="Buscar producto"
+               />
+            </div>
+            <div className="w-full overflow-x-auto">
+               <table className="data-table">
+                  <thead>
+                     <tr>
+                        <th className="sticky-col">Producto</th>
+                        <th className="num">Stock</th>
+                        <th>Estado</th>
+                        <th className="text-right">
+                           <span className="sr-only">Acciones</span>
+                        </th>
+                     </tr>
+                  </thead>
+                  <tbody>
+                     {filteredProducts.length ? (
+                        filteredProducts.map((product) => (
+                           <StockCard key={product._id} {...product} />
+                        ))
+                     ) : (
+                        <EmptyRow colSpan={4}>
+                           No hay productos que coincidan con la búsqueda
+                        </EmptyRow>
+                     )}
+                  </tbody>
+               </table>
+            </div>
          </div>
          <ModalComponent isOpen={isOpen} setIsOpen={setIsOpen}>
-            <h2 className="text-3xl font-bold text-orange-500">
-               Editar Producto
-            </h2>
-            <p className="text-orange-500/80">
-               Ingrese el stock que quedará del producto
-            </p>
-            <button
-               onClick={() => setIsOpen(false)}
-               className="absolute top-2 right-2"
-            >
-               <XMarkIcon className="size-6 cursor-pointer hover:text-red-600 duration-200" />
-            </button>
-            <IndividualStockForm setIsOpen={setIsOpen} product={productData!} />
+            <ModalHeader
+               title="Corregir stock"
+               description="Ingresá cuántas unidades quedan realmente de este producto."
+               onClose={() => setIsOpen(false)}
+            />
+            {productData && (
+               <IndividualStockForm setIsOpen={setIsOpen} product={productData} />
+            )}
          </ModalComponent>
       </>
    );

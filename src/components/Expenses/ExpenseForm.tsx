@@ -10,12 +10,12 @@ type ExpenseFormProps = {
 
 export default function ExpenseForm({ errors, register }: ExpenseFormProps) {
   return (
-        <div className="space-y-6">
+        <div className="space-y-5">
            <ExpenseFormFields errors={errors} register={register} />
            <input
               type="submit"
               value="Añadir Gasto"
-              className="bg-caribbean-green-600 hover:bg-caribbean-green-600/80 text-white w-full rounded-md p-3 text-2xl font-bold cursor-pointer transition duration-200"
+              className="btn btn-primary w-full"
            />
         </div>
      );

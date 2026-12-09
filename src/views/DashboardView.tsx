@@ -1,17 +1,11 @@
-import {
-   CurrencyDollarIcon,
-   BanknotesIcon,
-   ArrowTrendingUpIcon,
-   ChartBarIcon,
-   ShoppingCartIcon,
-   ExclamationTriangleIcon,
-} from "@heroicons/react/24/solid";
+import { Link } from "react-router-dom";
+import { ArrowRightIcon, PlusIcon } from "@heroicons/react/20/solid";
+import PageHeader from "../components/ui/PageHeader";
 import { useQuery } from "@tanstack/react-query";
 import { useFinancialSummary } from "../hooks/useFinancialSummary";
 import { getSalesByMonth } from "../api/SalesAPI";
 import { getProducts } from "../api/productAPI";
 import { formatCurrency } from "../helpers";
-import KPICard from "../components/KPICard";
 import Spinner from "../components/Spinner";
 import SalesByTypeChart from "../components/Dashboard/SalesByTypeChart";
 import StockAlert from "../components/Dashboard/StockAlert";
@@ -23,13 +17,58 @@ const MONTHS = [
    "Julio", "Agosto", "Septiembre", "Octubre", "Noviembre", "Diciembre",
 ];
 
-function Section({ title, children }: { title: string; children: React.ReactNode }) {
+function Section({
+   title,
+   action,
+   children,
+}: {
+   title: string;
+   action?: { to: string; label: string };
+   children: React.ReactNode;
+}) {
    return (
-      <div className="bg-white rounded-md shadow-sm border border-gray-100 p-5">
-         <h2 className="text-base font-semibold text-gray-700 mb-4 border-b border-gray-100 pb-2">
-            {title}
-         </h2>
-         {children}
+      <section className="panel flex flex-col">
+         <div className="flex items-center justify-between gap-4 border-b border-stone-200 px-5 py-3.5">
+            <h2 className="text-[0.95rem] font-semibold text-stone-900">{title}</h2>
+            {action && (
+               <Link
+                  to={action.to}
+                  className="inline-flex items-center gap-1 text-sm font-medium text-vida-loca-800 underline-offset-4 hover:underline"
+               >
+                  {action.label}
+                  <ArrowRightIcon className="size-3.5" />
+               </Link>
+            )}
+         </div>
+         <div className="flex-1 p-5">{children}</div>
+      </section>
+   );
+}
+
+function Stat({
+   label,
+   value,
+   hint,
+   tone = "default",
+}: {
+   label: string;
+   value: string;
+   hint?: string;
+   tone?: "default" | "positive" | "negative";
+}) {
+   const color =
+      tone === "positive"
+         ? "text-vida-loca-800"
+         : tone === "negative"
+         ? "text-red-700"
+         : "text-stone-900";
+   return (
+      <div className="px-5 py-4">
+         <p className="text-sm text-stone-500">{label}</p>
+         <p className={`mt-1 text-2xl font-semibold tracking-tight tabular-nums ${color}`}>
+            {value}
+         </p>
+         {hint && <p className="mt-0.5 text-xs text-stone-500 tabular-nums">{hint}</p>}
       </div>
    );
 }
@@ -57,116 +96,85 @@ export default function DashboardView() {
 
    const lowStockCount = products?.filter((p) => p.stock <= 5).length ?? 0;
 
+   const ganancia = summary?.gananciaNeta ?? 0;
+   const loader = (
+      <div className="flex justify-center py-8">
+         <Spinner />
+      </div>
+   );
+
    return (
       <>
-         {/* Header */}
-         <div className="mb-8">
-            <h1 className="text-4xl font-semibold text-gray-800">Gestión Ecorganico</h1>
-            <p className="text-gray-500 mt-1">
-               Resumen de {MONTHS[month - 1]} {year}
-            </p>
-         </div>
+         <PageHeader
+            title="Inicio"
+            description={`Resumen de ${MONTHS[month - 1].toLowerCase()} ${year}`}
+            actions={
+               <Link to="/sales/add-sale" className="btn btn-primary w-full sm:w-auto">
+                  <PlusIcon className="size-5" />
+                  Nueva venta
+               </Link>
+            }
+         />
 
-         {/* KPI Cards */}
          {loadingSummary ? (
-            <div className="flex justify-center py-10">
-               <Spinner />
-            </div>
+            loader
          ) : (
-            <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-5 mb-8">
-               <KPICard
+            <div className="panel mb-6 grid grid-cols-1 gap-px overflow-hidden bg-stone-200 sm:grid-cols-2 xl:grid-cols-4 [&>*]:bg-white">
+               <Stat
                   label="Ventas brutas"
                   value={formatCurrency(summary?.totalIngresosBrutos ?? 0)}
-                  icon={CurrencyDollarIcon}
-                  borderColor="border-vida-loca-700"
-                  textColor="text-vida-loca-700"
+                  hint={
+                     cantVentas > 0
+                        ? `${cantVentas} ventas · ticket prom. ${formatCurrency(
+                             (summary?.totalIngresosBrutos ?? 0) / cantVentas
+                          )}`
+                        : "Sin ventas este mes"
+                  }
                />
-               <KPICard
+               <Stat
                   label="Ventas netas"
                   value={formatCurrency(summary?.totalIngresosNetos ?? 0)}
-                  icon={ChartBarIcon}
-                  borderColor="border-royal-purple-600"
-                  textColor="text-royal-purple-600"
                />
-               <KPICard
+               <Stat
                   label="Gastos"
                   value={formatCurrency(summary?.totalGastos ?? 0)}
-                  icon={BanknotesIcon}
-                  borderColor="border-monza-600"
-                  textColor="text-monza-600"
+                  hint={`${summary?.expenses?.length ?? 0} gastos cargados`}
                />
-               <KPICard
+               <Stat
                   label="Ganancia neta"
-                  value={formatCurrency(summary?.gananciaNeta ?? 0)}
-                  icon={ArrowTrendingUpIcon}
-                  borderColor={(summary?.gananciaNeta ?? 0) >= 0 ? "border-caribbean-green-600" : "border-red-500"}
-                  textColor={(summary?.gananciaNeta ?? 0) >= 0 ? "text-caribbean-green-600" : "text-red-500"}
+                  value={formatCurrency(ganancia)}
+                  hint="Ventas netas menos gastos"
+                  tone={ganancia >= 0 ? "positive" : "negative"}
                />
             </div>
          )}
 
-         {/* Secondary KPIs */}
-         {!loadingSummary && !loadingProducts && (
-            <div className="grid grid-cols-2 gap-5 mb-8">
-               <div className="bg-white rounded-md shadow-sm border border-gray-100 p-4 flex items-center gap-4">
-                  <ShoppingCartIcon className="size-8 text-royal-purple-400 shrink-0" />
-                  <div>
-                     <p className="text-xs text-gray-500 uppercase tracking-wide">Ventas este mes</p>
-                     <p className="text-2xl font-bold text-gray-800">{cantVentas}</p>
-                     {cantVentas > 0 && (
-                        <p className="text-xs text-gray-400">
-                           Ticket prom: {formatCurrency((summary?.totalIngresosBrutos ?? 0) / cantVentas)}
-                        </p>
-                     )}
-                  </div>
-               </div>
-               <div className={`bg-white rounded-md shadow-sm border border-gray-100 p-4 flex items-center gap-4 ${lowStockCount > 0 ? "border-l-4 border-l-amber-400" : ""}`}>
-                  <ExclamationTriangleIcon className={`size-8 shrink-0 ${lowStockCount > 0 ? "text-amber-400" : "text-gray-300"}`} />
-                  <div>
-                     <p className="text-xs text-gray-500 uppercase tracking-wide">Productos con stock bajo</p>
-                     <p className={`text-2xl font-bold ${lowStockCount > 0 ? "text-amber-500" : "text-gray-400"}`}>
-                        {lowStockCount}
-                     </p>
-                     <p className="text-xs text-gray-400">≤ 5 unidades</p>
-                  </div>
-               </div>
-            </div>
-         )}
-
-         {/* Charts & Tables Row */}
-         <div className="grid grid-cols-1 lg:grid-cols-2 gap-5 mb-5">
+         <div className="mb-6 grid grid-cols-1 gap-6 lg:grid-cols-2">
             <Section title="Ventas por canal">
-               {loadingSummary ? (
-                  <div className="flex justify-center py-8"><Spinner /></div>
-               ) : (
-                  <SalesByTypeChart salesByType={summary!.salesByType!} />
-               )}
+               {loadingSummary ? loader : <SalesByTypeChart salesByType={summary!.salesByType!} />}
             </Section>
 
-            <Section title={`Alertas de stock${lowStockCount > 0 ? ` (${lowStockCount})` : ""}`}>
-               {loadingProducts ? (
-                  <div className="flex justify-center py-8"><Spinner /></div>
-               ) : (
-                  <StockAlert products={products ?? []} />
-               )}
+            <Section
+               title={`Stock bajo${lowStockCount > 0 ? ` (${lowStockCount})` : ""}`}
+               action={{ to: "/stock-management", label: "Control de stock" }}
+            >
+               {loadingProducts ? loader : <StockAlert products={products ?? []} />}
             </Section>
          </div>
 
-         <div className="grid grid-cols-1 lg:grid-cols-2 gap-5">
-            <Section title="Últimas ventas del mes">
-               {loadingSales ? (
-                  <div className="flex justify-center py-8"><Spinner /></div>
-               ) : (
-                  <RecentSales sales={sales ?? []} />
-               )}
+         <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
+            <Section
+               title="Últimas ventas del mes"
+               action={{ to: "/sales", label: "Ver todas" }}
+            >
+               {loadingSales ? loader : <RecentSales sales={sales ?? []} />}
             </Section>
 
-            <Section title="Gastos por categoría">
-               {loadingSummary ? (
-                  <div className="flex justify-center py-8"><Spinner /></div>
-               ) : (
-                  <ExpensesByCategory expenses={summary?.expenses} />
-               )}
+            <Section
+               title="Gastos por categoría"
+               action={{ to: "/expenses", label: "Ver gastos" }}
+            >
+               {loadingSummary ? loader : <ExpensesByCategory expenses={summary?.expenses} />}
             </Section>
          </div>
       </>

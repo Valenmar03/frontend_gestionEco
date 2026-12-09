@@ -30,9 +30,9 @@ export default function MonthYearPicker({
   }, [minYear, maxYear]);
 
   return (
-    <div className="flex items-center">
+    <div className="flex items-center" role="group" aria-label="Mes y año">
       <select
-        className="p-2 rounded-l border-2 border-gray-300 border-r-0 bg-gray-100"
+        className="field w-auto rounded-r-none py-2 pr-8"
         value={m}
         onChange={(e) =>
           onChange(`${y}-${String(Number(e.target.value)).padStart(2, "0")}`)
@@ -45,7 +45,7 @@ export default function MonthYearPicker({
       </select>
 
       <select
-        className="p-2 rounded-r-md border-2 border-gray-300 border-l-0 bg-gray-100"
+        className="field -ml-px w-auto rounded-l-none py-2 pr-8"
         value={y}
         onChange={(e) =>
           onChange(`${e.target.value}-${String(m).padStart(2, "0")}`)

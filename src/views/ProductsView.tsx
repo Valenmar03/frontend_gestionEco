@@ -2,7 +2,9 @@ import { useState } from "react";
 import { useForm } from "react-hook-form";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { toast } from "react-toastify";
-import { XMarkIcon } from "@heroicons/react/20/solid";
+import { PlusIcon } from "@heroicons/react/20/solid";
+import PageHeader from "../components/ui/PageHeader";
+import ModalHeader from "../components/ui/ModalHeader";
 import { createProduct } from "../api/productAPI";
 import ModalComponent from "../components/ModalComponent";
 import ProductForm from "../components/Products/ProductForm";
@@ -58,43 +60,29 @@ export default function ProductsView() {
 
    return (
       <>
-         <div className="flex flex-col gap-3 md:relative mb-10">
-            <div className="text-center">
-               <h1 className="text-4xl sm:text-6xl font-bold text-vida-loca-600">
-                  {page?.title}
-               </h1>
-               <h2 className="text-xl sm:text-2xl mt-2 text-vida-loca-600/80">
-                  {page?.description}
-               </h2>
-            </div>
-
-            <button
-               onClick={() => setIsOpen(true)}
-               className="md:absolute md:right-0 md:top-1/2 md:-translate-y-1/2 px-5 py-2 text-vida-loca-700 bg-vida-loca-400 rounded-lg hover:bg-vida-loca-400/80 transition duration-200 text-xl font-bold cursor-pointer"
-               title="Agregar producto"
-            >
-               Agregar Producto
-            </button>
-         </div>
+         <PageHeader
+            title={page?.title ?? "Productos"}
+            description="Costos y precios de venta por canal"
+            actions={
+               <button
+                  onClick={() => setIsOpen(true)}
+                  className="btn btn-primary w-full sm:w-auto"
+               >
+                  <PlusIcon className="size-5" />
+                  Agregar producto
+               </button>
+            }
+         />
 
          <ProductList />
 
          <ModalComponent isOpen={isOpen} setIsOpen={setIsOpen}>
-            <div className="relative">
-               <h2 className="text-3xl font-bold text-vida-loca-500">
-                  Agregar Producto
-               </h2>
-               <p className="text-vida-loca-500/80">
-                  Ingrese todos los datos necesarios para poder agregar el
-                  producto
-               </p>
-               <button
-                  onClick={() => setIsOpen(false)}
-                  className="absolute top-2 right-2 cursor-pointer"
-                  title="Cerrar modal"
-               >
-                  <XMarkIcon className="size-6 hover:text-red-600 transition duration-200" />
-               </button>
+            <div>
+               <ModalHeader
+                  title="Agregar producto"
+                  description="Completá los datos para agregar el producto."
+                  onClose={() => setIsOpen(false)}
+               />
 
                <form
                   className="space-y-5 mt-5"

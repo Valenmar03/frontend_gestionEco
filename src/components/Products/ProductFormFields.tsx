@@ -17,28 +17,28 @@ export default function ProductFormFields({
    ] as const;
 
    return (
-      <div className="space-y-6">
-         <div className="flex flex-col space-y-2">
-            <label htmlFor="type" className="text-xl font-semibold">
+      <div className="space-y-5">
+         <div className="flex flex-col gap-1.5">
+            <label htmlFor="type" className="field-label">
                Tipo de Producto
             </label>
             <input
                id="type"
                type="text"
                placeholder="Ej: Insecticida"
-               className={`p-3 text-xl bg-gray-100 rounded outline-vida-loca-600 ${
-                  errors.type ? "border-l-4 border-red-600" : ""
+               className={`field ${
+                  errors.type ? "field-error" : ""
                }`}
                {...register("type", { required: "Este campo es obligatorio" })}
             />
             {errors.type && (
-               <p className="text-red-600 text-sm">{errors.type.message}</p>
+               <p className="field-error-text">{errors.type.message}</p>
             )}
          </div>
 
          <div className="flex flex-col sm:flex-row gap-4">
-            <div className="flex flex-col space-y-2 w-full sm:w-1/2">
-               <label htmlFor="weight" className="text-xl font-semibold">
+            <div className="flex flex-col gap-1.5 w-full sm:w-1/2">
+               <label htmlFor="weight" className="field-label">
                   Peso / Volumen
                </label>
                <div className="flex">
@@ -46,8 +46,8 @@ export default function ProductFormFields({
                      type="number"
                      id="weight"
                      placeholder="Cantidad"
-                     className={`p-3 text-xl w-full bg-gray-100 rounded-l outline-vida-loca-600 ${
-                        errors.weight ? "border-l-4 border-red-600" : ""
+                     className={`field rounded-r-none ${
+                        errors.weight ? "field-error" : ""
                      }`}
                      {...register("weight", {
                         validate: (value) =>
@@ -55,7 +55,7 @@ export default function ProductFormFields({
                      })}
                   />
                   <select
-                     className="p-3 text-xl bg-gray-100 rounded-r outline-vida-loca-600"
+                     className="field w-auto rounded-l-none border-l-0 bg-stone-50"
                      {...register("haveWeight")}
                   >
                      <option value="true">Kg.</option>
@@ -63,22 +63,22 @@ export default function ProductFormFields({
                   </select>
                </div>
                {errors.weight && (
-                  <p className="text-red-600 text-sm">
+                  <p className="field-error-text">
                      {errors.weight.message}
                   </p>
                )}
             </div>
 
-            <div className="flex flex-col space-y-2 w-full sm:w-1/2">
-               <label htmlFor="cost" className="text-xl font-semibold">
+            <div className="flex flex-col gap-1.5 w-full sm:w-1/2">
+               <label htmlFor="cost" className="field-label">
                   Costo
                </label>
                <input
                   type="number"
                   id="cost"
                   placeholder="Costo del producto"
-                  className={`p-3 text-xl bg-gray-100 rounded outline-vida-loca-600 ${
-                     errors.cost ? "border-l-4 border-red-600" : ""
+                  className={`field ${
+                     errors.cost ? "field-error" : ""
                   }`}
                   {...register("cost", {
                      validate: (value) =>
@@ -86,24 +86,24 @@ export default function ProductFormFields({
                   })}
                />
                {errors.cost && (
-                  <p className="text-red-600 text-sm">{errors.cost.message}</p>
+                  <p className="field-error-text">{errors.cost.message}</p>
                )}
             </div>
          </div>
 
          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
             {priceFields.map(({ key, label }) => (
-               <div key={key} className="flex flex-col space-y-2">
-                  <label htmlFor={key} className="text-xl font-semibold">
+               <div key={key} className="flex flex-col gap-1.5">
+                  <label htmlFor={key} className="field-label">
                      {label}
                   </label>
                   <input
                      type="number"
                      id={key}
                      placeholder={`Ej.: 100`}
-                     className={`p-3 text-xl bg-gray-100 rounded outline-vida-loca-600 ${
+                     className={`field ${
                         errors.revenuePercentage?.[key]?.message
-                           ? "border-l-4 border-red-600"
+                           ? "field-error"
                            : ""
                      }`}
                      {...register(
@@ -117,7 +117,7 @@ export default function ProductFormFields({
                   />
                   {errors.revenuePercentage?.[key] &&
                      typeof errors.revenuePercentage[key] !== "string" && (
-                        <p className="text-red-600 text-sm">
+                        <p className="field-error-text">
                            {(errors.revenuePercentage[key] as any).message}
                         </p>
                      )}

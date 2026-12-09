@@ -75,16 +75,8 @@ export default function SalesForm() {
   };
 
   return (
-    <form
-      onSubmit={handleSubmit}
-      autoComplete="off"
-      className="
-        grid gap-6 grid-cols-1 xl:grid-cols-12
-        bg-white rounded-lg shadow-md w-11/12 mx-auto mt-10
-        px-4 py-5 sm:px-6 sm:py-7 lg:px-10 lg:py-10
-      "
-    >
-      <div className="md:col-span-12">
+    <form onSubmit={handleSubmit} autoComplete="off" className="panel">
+      <div className="border-b border-stone-200 p-5 sm:p-6">
         <SalesFormFields
           setClient={setClient}
           setIva={setIva}
@@ -94,9 +86,7 @@ export default function SalesForm() {
         />
       </div>
 
-      <div className="md:col-span-6" />
-
-      <div className="md:col-span-12">
+      <div className="border-b border-stone-200 p-5 sm:p-6">
         <SalesFormProds
           prodArray={prodArray}
           setProdArray={setProdArray}
@@ -105,33 +95,25 @@ export default function SalesForm() {
         />
       </div>
 
-      <div className="md:col-span-6">
-        <aside className="bg-gray-100 p-4 rounded-lg">
-          <p className="text-lg sm:text-xl">
-            Subtotal: <span className="font-semibold">{formatCurrency(subTotal)}</span>
-          </p>
-          <p className="text-lg sm:text-xl">
-            Total: <span className="font-semibold">{formatCurrency(total)}</span>
-          </p>
-          {iva && <p className="text-xs sm:text-sm text-gray-500 mt-1 italic">* Incluye IVA (21%)</p>}
-          {dto > 0 && <p className="text-xs sm:text-sm text-gray-500 italic">* Descuento aplicado: {dto}%</p>}
-          {errors.product && <p className="text-sm text-red-500 mt-2">{errors.product}</p>}
-        </aside>
-      </div>
-
-      <div className="md:col-span-6 flex md:justify-end items-center">
-        <input
-          type="submit"
-          value="Crear Venta"
-          className="
-            w-full md:w-auto
-            text-xl sm:text-2xl
-            bg-royal-purple-600 text-white font-semibold
-            px-6 sm:px-10 py-3 rounded-md
-            hover:bg-royal-purple-500 transition
-            cursor-pointer
-          "
-        />
+      <div className="flex flex-col gap-4 bg-stone-50 p-5 sm:flex-row sm:items-center sm:justify-between sm:p-6 rounded-b-xl">
+        <dl className="grid grid-cols-[auto_auto] gap-x-6 gap-y-1 text-[0.95rem] tabular-nums sm:flex sm:items-baseline sm:gap-8">
+          <div className="contents sm:block">
+            <dt className="text-stone-500">Subtotal</dt>
+            <dd className="text-right text-stone-900 sm:text-left">{formatCurrency(subTotal)}</dd>
+          </div>
+          <div className="contents sm:block">
+            <dt className="text-stone-500">
+              Total{iva ? " con IVA (21%)" : ""}
+              {dto > 0 ? ` · ${dto}% dto.` : ""}
+            </dt>
+            <dd className="text-right text-xl font-semibold text-stone-900 sm:text-left">
+              {formatCurrency(total)}
+            </dd>
+          </div>
+        </dl>
+        <button type="submit" className="btn btn-primary w-full px-6 sm:w-auto">
+          Crear venta
+        </button>
       </div>
     </form>
   );

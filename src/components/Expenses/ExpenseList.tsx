@@ -1,6 +1,9 @@
 import { useEffect, useMemo, useState } from "react";
 import ModalComponent from "../ModalComponent";
-import { MagnifyingGlassIcon, XMarkIcon } from "@heroicons/react/24/solid";
+import SearchInput from "../ui/SearchInput";
+import ModalHeader from "../ui/ModalHeader";
+import EmptyRow from "../ui/EmptyRow";
+import { formatCurrency } from "../../helpers";
 import { useLocation, useNavigate } from "react-router-dom";
 import { getExpensesByMonth } from "../../api/expensesAPI";
 import { useQuery } from "@tanstack/react-query";
@@ -48,80 +51,57 @@ export default function ExpenseList({ date } : {date: string}) {
   }, [expenses, search]);
 
   if (isLoading) return <Spinner />;
-  if (isError) return <p className="text-center text-red-600">Error al cargar los gastos</p>;
+  if (isError) return <p className="panel p-6 text-red-600">Error al cargar los gastos</p>;
+
+  const total = filteredExpenses.reduce((acc, e) => acc + e.amount, 0);
 
   return (
     <>
-      <div className="flex items-center mb-2 justify-end">
-        <div className="flex items-center bg-gray-200 rounded-md overflow-hidden">
-          <input
-            type="text"
-            className="bg-gray-200 p-3 outline-none"
-            value={search}
-            onChange={(e) => setSearch(e.target.value)}
-            placeholder="Búsqueda por descripción"
-            aria-label="Buscar gasto por descripción"
-          />
-          {search && (
-            <button onClick={() => setSearch("")} className="p-2 hover:opacity-80" aria-label="Limpiar búsqueda">
-              <XMarkIcon className="size-6 text-gray-600" />
-            </button>
-          )}
-          <MagnifyingGlassIcon className="size-10 text-gray-600 p-2" />
+      <div className="panel overflow-hidden">
+        <div className="flex flex-col gap-3 border-b border-stone-200 p-4 sm:flex-row sm:items-center sm:justify-between">
+          <p className="text-sm text-stone-500">
+            {filteredExpenses.length} gastos ·{" "}
+            <span className="font-semibold text-stone-900 tabular-nums">{formatCurrency(total)}</span>
+          </p>
+          <SearchInput value={search} onChange={setSearch} placeholder="Buscar por descripción" />
+        </div>
+        <div className="w-full overflow-x-auto">
+          <table className="data-table">
+            <thead>
+              <tr>
+                <th>Fecha</th>
+                <th>Descripción</th>
+                <th>Categoría</th>
+                <th className="num">Monto</th>
+                <th className="text-right"><span className="sr-only">Acciones</span></th>
+              </tr>
+            </thead>
+            <tbody>
+              {filteredExpenses.length > 0 ? (
+                filteredExpenses.map((expense) => <ExpenseRow key={expense._id} {...expense} />)
+              ) : (
+                <EmptyRow colSpan={5}>
+                  {search ? "No hay gastos que coincidan con la búsqueda" : "No hay gastos cargados en este mes"}
+                </EmptyRow>
+              )}
+            </tbody>
+          </table>
         </div>
       </div>
 
-      <div className="w-full overflow-x-auto">
-        <table className="min-w-[700px] sm:min-w-full text-lg text-left">
-          <thead className="bg-gray-100 text-xl">
-            <tr>
-              <th className="px-4 py-2">Descripción</th>
-              <th className="px-4 py-2">Categoría</th>
-              <th className="px-4 py-2">Monto</th>
-              <th className="px-4 py-2">Notas</th>
-              <th className="px-4 py-2">Fecha</th>
-              <th className="px-4 py-2 text-center">Acciones</th>
-            </tr>
-          </thead>
-          <tbody>
-            {filteredExpenses.length > 0 ? (
-              filteredExpenses.map((expense) => <ExpenseRow key={expense._id} {...expense} />)
-            ) : (
-              <tr>
-                <td colSpan={6} className="px-4 py-6 text-center text-gray-500">
-                  No hay gastos que coincidan con la búsqueda
-                </td>
-              </tr>
-            )}
-          </tbody>
-        </table>
-      </div>
-
       <ModalComponent isOpen={isOpen} setIsOpen={setIsOpen}>
-        {(expenseId || confirmDelete) && (
+        {expenseId && expenseData && (
           <>
-            <button
-              onClick={() => setIsOpen(false)}
-              className="absolute top-2 right-2"
-              aria-label="Cerrar"
-            >
-              <XMarkIcon className="size-6 cursor-pointer hover:text-red-600 duration-200" />
-            </button>
-
-            {expenseId && (
-              <>
-                <h2 className="text-3xl font-bold text-caribbean-green-500">Editar Gasto</h2>
-                <p className="text-caribbean-green-500/80">Ingrese todos los datos necesarios para editar el gasto</p>
-                <UpdateExpenseForm expense={expenseData!} setIsOpen={setIsOpen} />
-              </>
-            )}
-
-            {confirmDelete && (
-              <>
-                <DeleteExpenseModal expense={expenseData!} setIsOpen={setIsOpen} />
-              </>
-            )}
+            <ModalHeader
+              title="Editar gasto"
+              description="Actualizá los datos del gasto."
+              onClose={() => setIsOpen(false)}
+            />
+            <UpdateExpenseForm expense={expenseData} setIsOpen={setIsOpen} />
           </>
+        )}
+        {confirmDelete && expenseData && (
+          <DeleteExpenseModal expense={expenseData} setIsOpen={setIsOpen} />
         )}
       </ModalComponent>
     </>

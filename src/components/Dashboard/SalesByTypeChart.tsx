@@ -5,9 +5,9 @@ import { formatCurrency } from "../../helpers";
 type Props = { salesByType: saleByTypeTotal };
 
 const ENTRIES = [
-   { key: "wholesale" as const, label: "Mayorista", color: "#4a7c30" },
-   { key: "retail" as const, label: "Minorista", color: "#6b21a8" },
-   { key: "mercadoLibre" as const, label: "Mercado Libre", color: "#e11d48" },
+   { key: "wholesale" as const, label: "Mayorista", color: "#3e6625" },
+   { key: "retail" as const, label: "Minorista", color: "#417ccf" },
+   { key: "mercadoLibre" as const, label: "Mercado Libre", color: "#d97706" },
 ];
 
 export default function SalesByTypeChart({ salesByType }: Props) {
@@ -20,7 +20,7 @@ export default function SalesByTypeChart({ salesByType }: Props) {
 
    if (data.length === 0) {
       return (
-         <div className="flex items-center justify-center h-40 text-gray-400 text-sm">
+         <div className="flex h-40 items-center justify-center text-sm text-stone-500">
             Sin ventas este mes
          </div>
       );
@@ -35,7 +35,9 @@ export default function SalesByTypeChart({ salesByType }: Props) {
                cy="50%"
                innerRadius={60}
                outerRadius={95}
-               paddingAngle={3}
+               paddingAngle={2}
+               stroke="#fff"
+               strokeWidth={2}
                dataKey="value"
             >
                {data.map((entry) => (
@@ -47,6 +49,9 @@ export default function SalesByTypeChart({ salesByType }: Props) {
                labelFormatter={(label) => `${label}`}
             />
             <Legend
+               iconType="circle"
+               iconSize={8}
+               wrapperStyle={{ fontSize: 13, color: "#57534e" }}
                formatter={(value, entry: any) =>
                   `${value} (${entry.payload.qty} vta${entry.payload.qty !== 1 ? "s" : ""})`
                }

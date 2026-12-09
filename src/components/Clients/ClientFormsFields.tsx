@@ -12,14 +12,14 @@ export default function ClientFormsFields({
 }: ClientFormsFieldsProps) {
    return (
       <>
-         <div className="flex flex-col space-y-2">
+         <div className="flex flex-col gap-1.5">
             {errors.name && <p className="text-red-600">{errors.name.message}</p>}
-            <label htmlFor="name" className="text-xl">Nombre</label>
+            <label htmlFor="name" className="field-label">Nombre</label>
             <input
                type="text"
                id="name"
-               className={`p-3 text-xl bg-gray-100 rounded outline-flirt-600 ${
-                  errors.name ? "border-l-4 border-red-600" : ""
+               className={`field ${
+                  errors.name ? "field-error" : ""
                }`}
                placeholder="Nombre del Cliente"
                {...register("name", {
@@ -32,14 +32,14 @@ export default function ClientFormsFields({
             />
          </div>
 
-         <div className="flex flex-col space-y-2">
+         <div className="flex flex-col gap-1.5">
             {errors.cuil && <p className="text-red-600">{errors.cuil.message}</p>}
-            <label htmlFor="cuil" className="text-xl">CUIL / CUIT</label>
+            <label htmlFor="cuil" className="field-label">CUIL / CUIT</label>
             <input
                type="text"
                id="cuil"
-               className={`p-3 text-xl bg-gray-100 rounded outline-flirt-600 ${
-                  errors.cuil ? "border-l-4 border-red-600" : ""
+               className={`field ${
+                  errors.cuil ? "field-error" : ""
                }`}
                placeholder="Número de CUIL / CUIT del Cliente"
                {...register("cuil", {
@@ -52,16 +52,16 @@ export default function ClientFormsFields({
             />
          </div>
 
-         <div className="flex flex-col space-y-2">
+         <div className="flex flex-col gap-1.5">
             {errors.phoneNumber && (
                <p className="text-red-600">{errors.phoneNumber.message}</p>
             )}
-            <label htmlFor="phoneNumber" className="text-xl">Teléfono</label>
+            <label htmlFor="phoneNumber" className="field-label">Teléfono</label>
             <input
                type="text"
                id="phoneNumber"
-               className={`p-3 text-xl bg-gray-100 rounded outline-flirt-600 ${
-                  errors.phoneNumber ? "border-l-4 border-red-600" : ""
+               className={`field ${
+                  errors.phoneNumber ? "field-error" : ""
                }`}
                placeholder="Número de Teléfono del Cliente"
                {...register("phoneNumber", {
@@ -71,13 +71,13 @@ export default function ClientFormsFields({
          </div>
 
          <div className="flex flex-wrap gap-3 w-full mt-4">
-            <div className="flex flex-col space-y-2 flex-1 min-w-[200px]">
-               <label htmlFor="address" className="text-xl">Dirección</label>
+            <div className="flex flex-col gap-1.5 flex-1 min-w-[200px]">
+               <label htmlFor="address" className="field-label">Dirección</label>
                <input
                   type="text"
                   id="address"
-                  className={`p-3 text-xl bg-gray-100 rounded outline-flirt-600 ${
-                     errors.address ? "border-l-4 border-red-600" : ""
+                  className={`field ${
+                     errors.address ? "field-error" : ""
                   }`}
                   placeholder="Dirección del Cliente"
                   {...register("address", {
@@ -87,34 +87,34 @@ export default function ClientFormsFields({
                   {errors.address && <p className="text-red-600">{errors.address.message}</p>}
             </div>
 
-            <div className="flex flex-col space-y-2 flex-1 min-w-[150px]">
-               <label htmlFor="cp" className="text-xl">CP</label>
+            <div className="flex flex-col gap-1.5 flex-1 min-w-[150px]">
+               <label htmlFor="cp" className="field-label">CP</label>
                <input
                   type="number"
                   id="cp"
-                  className="p-3 text-xl bg-gray-100 rounded outline-flirt-600"
+                  className="field"
                   placeholder="Código Postal"
                   {...register("cp")}
                />
             </div>
 
-            <div className="flex flex-col space-y-2 flex-1 min-w-[150px]">
-               <label htmlFor="province" className="text-xl">Provincia</label>
+            <div className="flex flex-col gap-1.5 flex-1 min-w-[150px]">
+               <label htmlFor="province" className="field-label">Provincia</label>
                <input
                   type="text"
                   id="province"
-                  className="p-3 text-xl bg-gray-100 rounded outline-flirt-600"
+                  className="field"
                   placeholder="Provincia"
                   {...register("province")}
                />
             </div>
 
-            <div className="flex flex-col space-y-2 flex-1 min-w-[150px]">
-               <label htmlFor="location" className="text-xl">Localidad</label>
+            <div className="flex flex-col gap-1.5 flex-1 min-w-[150px]">
+               <label htmlFor="location" className="field-label">Localidad</label>
                <input
                   type="text"
                   id="location"
-                  className="p-3 text-xl bg-gray-100 rounded outline-flirt-600"
+                  className="field"
                   placeholder="Localidad"
                   {...register("city")}
                />

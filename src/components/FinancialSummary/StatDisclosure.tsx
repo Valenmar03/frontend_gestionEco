@@ -1,14 +1,13 @@
 // components/StatDisclosure.tsx
 import { ReactNode, useState } from "react";
-import { ChevronDownIcon } from "@heroicons/react/24/solid";
+import { ChevronDownIcon } from "@heroicons/react/20/solid";
 import { formatCurrency } from "../../helpers";
 
-type Tone = "green" | "red" | "blue" | "purple";
+type Tone = "neutral" | "positive" | "negative";
 const toneMap: Record<Tone, string> = {
-   green: "bg-green-100 text-green-800",
-   red: "bg-red-100 text-red-800",
-   blue: "bg-blue-100 text-blue-800",
-   purple: "bg-purple-100 text-purple-800",
+   neutral: "text-stone-900",
+   positive: "text-vida-loca-800",
+   negative: "text-red-700",
 };
 
 type StatDisclosureProps = {
@@ -22,7 +21,7 @@ type StatDisclosureProps = {
 export default function StatDisclosure({
    title,
    value,
-   tone = "blue",
+   tone = "neutral",
    children,
    format = true,
 }: StatDisclosureProps) {
@@ -30,23 +29,23 @@ export default function StatDisclosure({
 
    return (
       <div
-         className={`rounded-xl shadow border border-black/5 ${toneMap[tone]}`}
+         className="panel self-start"
       >
          <button
             type="button"
             onClick={() => setOpen((s) => !s)}
-            className="w-full flex items-center justify-between gap-3 px-4 py-3 cursor-pointer"
+            className="flex w-full items-center justify-between gap-3 rounded-xl px-5 py-4 text-left transition-colors hover:bg-stone-50"
             aria-expanded={open}
             aria-controls={`panel-${title}`}
          >
             <div className="text-left">
-               <p className="text-lg font-medium">{title}</p>
-               <p className="text-2xl sm:text-3xl font-bold leading-none mt-1">
+               <p className="text-sm text-stone-500">{title}</p>
+               <p className={`mt-1 text-2xl font-semibold tracking-tight tabular-nums ${toneMap[tone]}`}>
                   {format ? formatCurrency(value) : value}
                </p>
             </div>
             <ChevronDownIcon
-               className={`size-5 shrink-0 transition-transform ${
+               className={`size-5 shrink-0 text-stone-400 transition-transform duration-200 ${
                   open ? "rotate-180" : ""
                }`}
                aria-hidden="true"
@@ -59,8 +58,8 @@ export default function StatDisclosure({
                open ? "max-h-[540px]" : "max-h-0"
             }`}
          >
-            <div className="px-4 pb-4">
-               <div className="rounded-lg bg-white/70 backdrop-blur p-3 text-gray-800">
+            <div className="px-5 pb-4">
+               <div className="border-t border-stone-200 pt-3 text-sm text-stone-700">
                   {children}
                </div>
             </div>

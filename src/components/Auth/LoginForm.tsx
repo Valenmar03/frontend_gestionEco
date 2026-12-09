@@ -34,56 +34,56 @@ export default function LoginForm() {
    
 
    return (
-      <form className="space-y-8" onSubmit={handleSubmit(handleForm)}>
-         <div className="flex flex-col space-y-2 w-2/3 mx-auto">
-            <label htmlFor="name" className="text-2xl">
-               Nombre de Usuario
+      <form className="space-y-4" onSubmit={handleSubmit(handleForm)}>
+         <div className="flex flex-col gap-1.5">
+            <label htmlFor="name" className="field-label">
+               Nombre de usuario
             </label>
             <div>
                <input
                   type="text"
                   id="name"
-                  className={`p-3 text-xl bg-gray-100 w-full rounded outline-vida-loca-600
-                     ${errors.userName ? "border-l-4 border-red-600" : ""}`}
-                  placeholder="Nombre de Usuario"
+                  className={`field
+                     ${errors.userName ? "field-error" : ""}`}
+                  autoComplete="username"
                   {...register("userName", {
                      required: "Ingrese su nombre de usuario",
                   })}
                />
                {errors.userName && (
-                  <p className="text-lg text-red-500">
+                  <p className="field-error-text">
                      {errors.userName.message}
                   </p>
                )}
             </div>
          </div>
-         <div className="flex flex-col space-y-2 w-2/3 mx-auto">
-            <label htmlFor="password" className="text-2xl">
+         <div className="flex flex-col gap-1.5">
+            <label htmlFor="password" className="field-label">
                Contraseña
             </label>
             <div>
                <input
                   type="password"
                   id="password"
-                  className={`p-3 text-xl bg-gray-100 w-full rounded outline-vida-loca-600
-                     ${errors.password ? "border-l-4 border-red-600" : ""}`}
-                  placeholder="Password"
+                  className={`field
+                     ${errors.password ? "field-error" : ""}`}
+                  autoComplete="current-password"
                   {...register("password", {
                      required: "Ingrese su contraseña",
                   })}
                />
                {errors.password && (
-                  <p className="text-lg text-red-500">
+                  <p className="field-error-text">
                      {errors.password.message}
                   </p>
                )}
             </div>
          </div>
-         <div className="w-2/3 mx-auto mt-3">
+         <div className="pt-2">
             <input
                type="submit"
-               value="Iniciar Sesión"
-               className="bg-vida-loca-600 hover:bg-vida-loca-600  text-white w-full  rounded-md p-3 mb-5 text-2xl font-bold cursor-pointer duration-200"
+               value="Ingresar"
+               className="btn btn-primary w-full"
             />
          </div>
       </form>

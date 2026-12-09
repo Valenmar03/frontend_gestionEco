@@ -7,7 +7,7 @@ export function ExpensesList({ expenses }: { expenses: Expense[] }) {
    return (
       <div className="overflow-x-auto">
          <table className="min-w-full">
-            <thead className="text-gray-600">
+            <thead className="text-stone-600">
                <tr>
                   <th className="py-2 pr-4 text-left">Fecha</th>
                   <th className="py-2 pr-4 text-left">Descripción</th>
@@ -17,7 +17,7 @@ export function ExpensesList({ expenses }: { expenses: Expense[] }) {
             </thead>
             <tbody>
                {expenses.map((e) => (
-                  <tr key={e._id} className="border-t border-gray-200">
+                  <tr key={e._id} className="border-t border-stone-200">
                      <td className="py-2 pr-4">
                         {formatYMD(e.date)}
                      </td>

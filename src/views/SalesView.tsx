@@ -1,6 +1,8 @@
 import { useState } from "react";
 import { pages } from "../data";
 import { Outlet, Link, useLocation, useParams } from "react-router-dom";
+import { ArrowLeftIcon, PlusIcon } from "@heroicons/react/20/solid";
+import PageHeader from "../components/ui/PageHeader";
 import MonthYearPicker from "../components/MonthYearPicker";
 
 export default function SalesView() {
@@ -18,38 +20,32 @@ export default function SalesView() {
 
    return (
       <>
-         <div className="mx-auto mb-10">
-            <div className="grid gap-4 grid-cols-1 sm:grid-cols-[auto_1fr_auto] sm:items-center">
-               <div className="order-2 sm:order-1 justify-self-start">
-                  {(!isAddSale && !isDetail) && (
-                     <MonthYearPicker value={dateKey} onChange={setDateKey} />
-                  )}
-               </div>
-
-               <div className="order-1 sm:order-2 text-center sm:justify-self-center">
-                  <h1 className="text-3xl sm:text-5xl font-bold text-royal-purple-600">
-                     {isAddSale ? "Agregar Venta" : page?.title}
-                  </h1>
-                  <h2 className="text-base sm:text-xl mt-1 sm:mt-2 text-royal-purple-500/80">
-                     {page?.description}
-                  </h2>
-               </div>
-
-               <div className="order-3 sm:order-3 justify-self-stretch sm:justify-self-end">
-                  <Link
-                     to={isAddSale || isDetail ? "/sales" : "/sales/add-sale"}
-                     className="w-full sm:w-auto inline-flex justify-center
-                   px-4 sm:px-6 py-2 text-base sm:text-xl
-                   bg-royal-purple-600 text-white font-semibold rounded-lg
-                   hover:bg-royal-purple-600/80 transition duration-200"
-                  >
-                     {isAddSale || isDetail
-                        ? "Volver a Ventas"
-                        : "Agregar Venta"}
+         <PageHeader
+            title={isAddSale ? "Nueva venta" : isDetail ? "Detalle de venta" : page?.title ?? "Ventas"}
+            description={
+               isAddSale
+                  ? "Elegí el cliente, el canal y los productos."
+                  : isDetail
+                  ? undefined
+                  : "Ventas del mes, por cliente y canal"
+            }
+            actions={
+               isAddSale || isDetail ? (
+                  <Link to="/sales" className="btn btn-secondary w-full sm:w-auto">
+                     <ArrowLeftIcon className="size-4" />
+                     Volver a ventas
                   </Link>
-               </div>
-            </div>
-         </div>
+               ) : (
+                  <>
+                     <MonthYearPicker value={dateKey} onChange={setDateKey} />
+                     <Link to="/sales/add-sale" className="btn btn-primary w-full sm:w-auto">
+                        <PlusIcon className="size-5" />
+                        Nueva venta
+                     </Link>
+                  </>
+               )
+            }
+         />
 
          <Outlet context={dateKey} />
       </>

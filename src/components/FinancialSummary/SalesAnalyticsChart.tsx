@@ -35,7 +35,7 @@ export default function SalesAnalyticsChart({ salesByType }: Props) {
    const hasData = data.some((d) => d.Bruto > 0);
    if (!hasData)
       return (
-         <p className="text-sm text-gray-400 text-center py-8">Sin ventas este mes</p>
+         <p className="text-sm text-stone-400 text-center py-8">Sin ventas este mes</p>
       );
 
    return (
@@ -50,8 +50,8 @@ export default function SalesAnalyticsChart({ salesByType }: Props) {
             />
             <Tooltip formatter={(v) => formatCurrency(Number(v ?? 0))} />
             <Legend wrapperStyle={{ fontSize: 12 }} />
-            <Bar dataKey="Bruto" fill="#4a7c30" radius={[4, 4, 0, 0]} />
-            <Bar dataKey="Neto" fill="#6b21a8" radius={[4, 4, 0, 0]} />
+            <Bar dataKey="Bruto" fill="#3e6625" radius={[4, 4, 0, 0]} />
+            <Bar dataKey="Neto" fill="#a6d581" radius={[4, 4, 0, 0]} />
          </BarChart>
       </ResponsiveContainer>
    );

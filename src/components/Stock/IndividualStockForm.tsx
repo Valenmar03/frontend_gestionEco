@@ -46,32 +46,28 @@ export default function IndividualStockForm({
    };
 
    return (
-      <form
-         className=" mt-3"
-         noValidate
-         onSubmit={handleSubmit(handleForm)}
-      >
-         <div className="bg-gray-100 rounded mt-3 grid grid-cols-12 w-full items-center">
-            <label
-               htmlFor="stock"
-               className="text-lg col-span-9 border-r-2 border-gray-400 p-2"
-            >
-               {product.type} x {product.weight}{" "}
-               {product.haveWeight ? "Kg." : "mL."}
+      <form noValidate onSubmit={handleSubmit(handleForm)} className="space-y-4">
+         <div className="flex flex-col gap-1.5">
+            <label htmlFor="stock" className="field-label">
+               Stock actual de {product.type} x {product.weight}{" "}
+               {product.haveWeight ? "kg" : "mL"}
             </label>
             <input
                id="stock"
                type="number"
-               className="text-lg col-span-3 p-2"
-               {...register("remainingStock")}
+               min={0}
+               className={`field tabular-nums ${errors.remainingStock ? "field-error" : ""}`}
+               {...register("remainingStock", {
+                  validate: (v) => v >= 0 || "El stock no puede ser negativo",
+               })}
             />
+            {errors.remainingStock && (
+               <p className="field-error-text">El stock no puede ser negativo</p>
+            )}
          </div>
-         {errors.remainingStock && <p className="text-red-500">El stock debe ser mayor a 0</p>}
-         <input
-            type="submit"
-            value="Actualizar Stock"
-            className="bg-orange-500 hover:bg-orange-600 mt-3  text-white w-full rounded-md p-2 text-2xl font-bold cursor-pointer duration-200"
-         />
+         <button type="submit" className="btn btn-primary w-full">
+            Guardar stock
+         </button>
       </form>
    );
 }

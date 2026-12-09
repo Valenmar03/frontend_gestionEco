@@ -1,7 +1,9 @@
 import { useQuery } from "@tanstack/react-query";
 import { useLocation, useNavigate } from "react-router-dom";
 import { useEffect, useMemo, useState } from "react";
-import { MagnifyingGlassIcon, XMarkIcon } from "@heroicons/react/20/solid";
+import SearchInput from "../ui/SearchInput";
+import ModalHeader from "../ui/ModalHeader";
+import EmptyRow from "../ui/EmptyRow";
 import ModalComponent from "../ModalComponent";
 import { getProducts } from "../../api/productAPI";
 import ProductCard from "./ProductCard";
@@ -56,78 +58,63 @@ export default function ProductList() {
    );
 
    if (isLoading) return <Spinner />;
-   if (isError) return <p>Error al cargar los productos</p>;
+   if (isError)
+      return <p className="panel p-6 text-red-600">Error al cargar los productos</p>;
 
    return (
       <>
-         <div className="flex items-center mb-2 divide-x-2 divide-gray-300 justify-end">
-            <input
-               type="text"
-               className=" bg-gray-200 p-3 rounded-l-md"
-               value={search}
-               onChange={(e) => setSearch(e.target.value)}
-               placeholder="Busqueda por producto"
-            />
-            <MagnifyingGlassIcon className="size-12 text-gray-500 bg-gray-200 p-2 rounded-r-md" />
-         </div>
-         <div className="w-full overflow-x-auto">
-            <table className="min-w-[700px] sm:min-w-full text-lg text-left">
-               <thead className="bg-gray-100 text-xl">
-                  <tr>
-                     <th className="px-4 py-2">Producto</th>
-                     <th className="px-4 py-2">Costo</th>
-                     <th className="px-4 py-2">Precio Mayorista</th>
-                     <th className="px-4 py-2">Precio Minorista</th>
-                     <th className="px-4 py-2">Precio ML</th>
-                     <th className="px-4 py-2 text-center">Acciones</th>
-                  </tr>
-               </thead>
-               <tbody>
-                  {products ? (
-                     filteredProducts!.map((product) => (
-                        <ProductCard key={product._id} {...product} />
-                     ))
-                  ) : (
+         <div className="panel overflow-hidden">
+            <div className="flex flex-col gap-3 border-b border-stone-200 p-4 sm:flex-row sm:items-center sm:justify-between">
+               <p className="text-sm text-stone-500">
+                  Precio de venta por canal y, entre paréntesis, el margen sobre el costo.
+               </p>
+               <SearchInput
+                  value={search}
+                  onChange={setSearch}
+                  placeholder="Buscar producto"
+               />
+            </div>
+            <div className="w-full overflow-x-auto">
+               <table className="data-table">
+                  <thead>
                      <tr>
-                        <td
-                           colSpan={6}
-                           className="px-4 py-6 text-center text-gray-500"
-                        >
-                           No hay productos que coincidan con la búsqueda
-                        </td>
+                        <th className="sticky-col">Producto</th>
+                        <th className="num">Costo</th>
+                        <th className="num">Mayorista</th>
+                        <th className="num">Minorista</th>
+                        <th className="num">Mercado Libre</th>
+                        <th className="text-right">
+                           <span className="sr-only">Acciones</span>
+                        </th>
                      </tr>
-                  )}
-               </tbody>
-            </table>
+                  </thead>
+                  <tbody>
+                     {filteredProducts.length ? (
+                        filteredProducts.map((product) => (
+                           <ProductCard key={product._id} {...product} />
+                        ))
+                     ) : (
+                        <EmptyRow colSpan={6}>
+                           No hay productos que coincidan con la búsqueda
+                        </EmptyRow>
+                     )}
+                  </tbody>
+               </table>
+            </div>
          </div>
          <ModalComponent isOpen={isOpen} setIsOpen={setIsOpen}>
-            {productId && (
+            {productId && productData && (
                <>
-                  <h2 className="text-3xl font-bold text-vida-loca-500">
-                     Editar Producto
-                  </h2>
-                  <p className="text-vida-loca-500/80">
-                     Ingrese todos los datos necesarios para editar el producto
-                  </p>
-                  <button
-                     onClick={() => setIsOpen(false)}
-                     className="absolute top-2 right-2"
-                  >
-                     <XMarkIcon className="size-6 cursor-pointer hover:text-red-600 duration-200" />
-                  </button>
-                  <UpdateProductForm
-                     product={productData!}
-                     setIsOpen={setIsOpen}
+                  <ModalHeader
+                     title="Editar producto"
+                     description="Actualizá el costo o los márgenes por canal."
+                     onClose={() => setIsOpen(false)}
                   />
+                  <UpdateProductForm product={productData} setIsOpen={setIsOpen} />
                </>
             )}
-            {confirmDelete && (
-               <>
-                  <DeleteProductModal
-                     product={productData!}
-                     setIsOpen={setIsOpen}
-                  />
-               </>
+            {confirmDelete && productData && (
+               <DeleteProductModal product={productData} setIsOpen={setIsOpen} />
             )}
          </ModalComponent>
       </>
