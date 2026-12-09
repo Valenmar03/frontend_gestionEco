@@ -53,7 +53,7 @@ export default function UpdateExpenseForm({expense, setIsOpen} : UpdateExpenseFo
 
       <input
           type="submit"
-          value="Actualizar Gasto"
+          value="Actualizar costo fijo"
           className="btn btn-primary w-full"
       />
     </form>

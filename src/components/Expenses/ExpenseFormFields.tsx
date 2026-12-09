@@ -1,5 +1,6 @@
 import { FieldErrors, UseFormRegister } from "react-hook-form";
 import { CreateExpenseForm } from "../../types";
+import { EXPENSE_CATEGORIES } from "../../data/expenseCategories";
 
 type ExpenseFormProps = {
    errors: FieldErrors<CreateExpenseForm>;
@@ -15,12 +16,12 @@ export default function ExpenseFormFields({
          {/* Descripción */}
          <div className="flex flex-col gap-1.5">
             <label htmlFor="description" className="field-label">
-               Descripción
+               Concepto
             </label>
             <input
                id="description"
                type="text"
-               placeholder="Ej: Combustible, viáticos, mantenimiento…"
+               placeholder="Ej: Alquiler del depósito, sueldo de diciembre…"
                className={`field ${
                   errors.description ? "field-error" : ""
                }`}
@@ -37,6 +38,20 @@ export default function ExpenseFormFields({
                   {errors.description.message}
                </p>
             )}
+         </div>
+
+         {/* Proveedor / beneficiario */}
+         <div className="flex flex-col gap-1.5">
+            <label htmlFor="beneficiario" className="field-label">
+               Proveedor / beneficiario
+            </label>
+            <input
+               id="beneficiario"
+               type="text"
+               placeholder="A quién se le paga (opcional)"
+               className="field"
+               {...register("beneficiario")}
+            />
          </div>
 
          {/* Monto y Fecha */}
@@ -91,17 +106,23 @@ export default function ExpenseFormFields({
                <label htmlFor="category" className="field-label">
                   Categoría
                </label>
-               <input
+               <select
                   id="category"
-                  type="text"
-                  placeholder="Ej: Transporte, Servicios, Insumos…"
-                  className={`field ${
-                     errors.category ? "field-error" : ""
-                  }`}
+                  className={`field ${errors.category ? "field-error" : ""}`}
+                  defaultValue=""
                   {...register("category", {
-                     required: "La categoría es obligatoria",
+                     required: "Elegí una categoría",
                   })}
-               />
+               >
+                  <option value="" disabled>
+                     Elegí una categoría
+                  </option>
+                  {EXPENSE_CATEGORIES.map((c) => (
+                     <option key={c} value={c}>
+                        {c}
+                     </option>
+                  ))}
+               </select>
                {errors.category && (
                   <p className="field-error-text">
                      {errors.category.message}

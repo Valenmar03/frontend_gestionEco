@@ -14,7 +14,7 @@ export default function ExpenseForm({ errors, register }: ExpenseFormProps) {
            <ExpenseFormFields errors={errors} register={register} />
            <input
               type="submit"
-              value="Añadir Gasto"
+              value="Añadir costo fijo"
               className="btn btn-primary w-full"
            />
         </div>
