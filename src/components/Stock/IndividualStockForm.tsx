@@ -14,6 +14,7 @@ export default function IndividualStockForm({
 }: IndividualStockFormProps) {
    const initalValues = {
       remainingStock: product.stock,
+      motivo: "",
    };
 
    const {
@@ -33,6 +34,7 @@ export default function IndividualStockForm({
          toast.success(message);
          setIsOpen(false);
          queryClient.invalidateQueries({ queryKey: ["products"] });
+         queryClient.invalidateQueries({ queryKey: ["stock-movements"] });
          reset();
       },
       onError: (error) => {
@@ -40,9 +42,18 @@ export default function IndividualStockForm({
       },
    });
 
-   const handleForm = (formData: { remainingStock: number }) => {
-      const { remainingStock } = formData;
-      mutate([{ id: product._id, stock: remainingStock - product.stock }]);
+   const handleForm = (formData: { remainingStock: number; motivo: string }) => {
+      const { remainingStock, motivo } = formData;
+      const diff = Number(remainingStock) - product.stock;
+      if (diff === 0) {
+         toast.info("El stock ya es ese valor");
+         return;
+      }
+      mutate({
+         tipo: "correccion",
+         motivo: motivo.trim(),
+         items: [{ id: product._id, stock: diff }],
+      });
    };
 
    return (
@@ -64,6 +75,21 @@ export default function IndividualStockForm({
             {errors.remainingStock && (
                <p className="field-error-text">El stock no puede ser negativo</p>
             )}
+         </div>
+         <div className="flex flex-col gap-1.5">
+            <label htmlFor="motivo" className="field-label">
+               Motivo de la corrección
+            </label>
+            <input
+               id="motivo"
+               type="text"
+               placeholder="Ej.: conteo físico, mercadería dañada…"
+               className={`field ${errors.motivo ? "field-error" : ""}`}
+               {...register("motivo", {
+                  validate: (v) => v.trim().length > 0 || "Indicá el motivo",
+               })}
+            />
+            {errors.motivo && <p className="field-error-text">{errors.motivo.message}</p>}
          </div>
          <button type="submit" className="btn btn-primary w-full">
             Guardar stock
