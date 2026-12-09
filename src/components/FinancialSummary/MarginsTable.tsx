@@ -1,3 +1,4 @@
+import { formatDecimal } from "../../helpers";
 import type { saleByTypeTotal } from "../../api/SalesAPI";
 import { formatCurrency } from "../../helpers";
 
@@ -12,7 +13,7 @@ type Row = {
 
 function pct(part: number, total: number) {
    if (total === 0) return "—";
-   return `${((part / total) * 100).toFixed(1)}%`;
+   return `${formatDecimal((part / total) * 100, 1)}%`;
 }
 
 function MarginBadge({ value }: { value: number }) {
@@ -22,7 +23,7 @@ function MarginBadge({ value }: { value: number }) {
       "text-red-700 bg-red-50";
    return (
       <span className={`inline-block px-2 py-0.5 rounded text-xs font-semibold ${color}`}>
-         {value.toFixed(1)}%
+         {formatDecimal(value, 1)}%
       </span>
    );
 }

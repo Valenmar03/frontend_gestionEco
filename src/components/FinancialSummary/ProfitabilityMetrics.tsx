@@ -1,3 +1,4 @@
+import { formatDecimal } from "../../helpers";
 import { formatCurrency } from "../../helpers";
 
 type Props = {
@@ -46,19 +47,19 @@ export default function ProfitabilityMetrics({
       <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
          <Metric
             label="Margen bruto"
-            value={`${margenBruto.toFixed(1)}%`}
+            value={`${formatDecimal(margenBruto, 1)}%`}
             sub="(Neto / Bruto)"
             highlight={margenBruto >= 20 ? "green" : "red"}
          />
          <Metric
             label="Margen neto"
-            value={`${margenNeto.toFixed(1)}%`}
+            value={`${formatDecimal(margenNeto, 1)}%`}
             sub="(Ganancia / Bruto)"
             highlight={margenNeto >= 0 ? "green" : "red"}
          />
          <Metric
             label="Ratio gastos"
-            value={`${ratioGastos.toFixed(1)}%`}
+            value={`${formatDecimal(ratioGastos, 1)}%`}
             sub="(Gastos / Ingresos)"
             highlight={ratioGastos <= 30 ? "green" : ratioGastos <= 60 ? "neutral" : "red"}
          />
