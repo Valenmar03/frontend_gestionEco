@@ -2,11 +2,12 @@ import { useQuery } from "@tanstack/react-query";
 import { useLocation, useNavigate, useParams } from "react-router-dom";
 import { getSaleById } from "../../api/SalesAPI";
 import Spinner from "../Spinner";
-import { formatCurrency, formatDate } from "../../helpers";
+import { formatCurrency, formatDate, translateType } from "../../helpers";
+import { channelBadge } from "./channelBadge";
 import { PrinterIcon } from "@heroicons/react/20/solid";
 import Invoice from "../Invoice/Invoice";
 import { PDFDownloadLink } from "@react-pdf/renderer";
-import { TrashIcon } from "@heroicons/react/24/solid";
+import { TrashIcon } from "@heroicons/react/20/solid";
 import { useEffect, useState } from "react";
 import ModalComponent from "../ModalComponent";
 import DeleteSaleModal from "./DeleteSaleModal";
@@ -35,125 +36,125 @@ export default function SaleDetail() {
    }, [isOpen]);
 
    if (isLoading) return <Spinner />;
-   if (isError) return <p>Error al cargar las ventas</p>;
+   if (isError)
+      return <p className="panel p-6 text-red-600">Error al cargar la venta</p>;
    if (sale) {
+      const discountAmount = sale.subtotal.gross * (sale.discount / 100);
       return (
          <>
-            <div className="w-full max-w-5xl mx-auto bg-white shadow-md rounded-xl p-4 sm:p-6 lg:p-8 mt-6">
-               <div className="flex flex-col sm:flex-row justify-between gap-2 sm:gap-4 items-start sm:items-center mb-6">
-                  <h2 className="text-2xl sm:text-3xl font-bold text-royal-purple-700 flex gap-3 items-center">
-                     Venta #{sale._id.slice(-6).toUpperCase()}
-                     <TrashIcon
-                        className="size-6 text-red-500 cursor-pointer hover:scale-110 transition"
+            <article className="panel">
+               <div className="flex flex-col gap-4 border-b border-stone-200 p-5 sm:flex-row sm:items-start sm:justify-between sm:p-6">
+                  <div>
+                     <div className="flex flex-wrap items-center gap-2">
+                        <h2 className="text-lg font-semibold text-stone-900">
+                           Venta #{sale._id.slice(-6).toUpperCase()}
+                        </h2>
+                        <span className={`badge ring-1 ${channelBadge[sale.type]}`}>
+                           {translateType(sale.type)}
+                        </span>
+                     </div>
+                     <p className="mt-1 text-sm text-stone-500 tabular-nums">
+                        {formatDate(sale.createdAt)}
+                     </p>
+                  </div>
+                  <div className="flex flex-col-reverse gap-2 sm:flex-row">
+                     <button
+                        type="button"
+                        className="btn btn-secondary text-red-700 hover:border-red-300 hover:bg-red-50"
                         onClick={() => {
                            setIsOpen(true);
-                           navigate(
-                              `${location.pathname}?confirmDelete=${sale._id}`
-                           );
+                           navigate(`${location.pathname}?confirmDelete=${sale._id}`);
                         }}
-                     />
-                  </h2>
-                  <p className="text-gray-500 text-sm sm:text-base">
-                     Fecha: {formatDate(sale.createdAt)}
-                  </p>
-               </div>
-
-               <div className="mb-6">
-                  <h3 className="text-lg sm:text-xl font-semibold text-royal-purple-600 mb-1">
-                     Cliente
-                  </h3>
-                  <p className="text-gray-700 text-2xl sm:text-3xl font-bold break-words">
-                     {sale.client.name}
-                  </p>
-               </div>
-
-               <div className="mb-6">
-                  <h3 className="text-lg sm:text-xl font-semibold text-royal-purple-600 mb-2">
-                     Productos
-                  </h3>
-                  <div className="border border-gray-200 rounded-lg overflow-hidden">
-                     {sale.products.map((prod) => (
-                        <div
-                           key={prod.product}
-                           className="
-                              grid gap-2 items-center
-                              grid-cols-2 sm:grid-cols-3
-                              px-3 sm:px-4 py-2 border-b last:border-b-0 border-gray-300
-                           "
-                        >
-                           {/* Nombre */}
-                           <p className="font-medium col-span-2 sm:col-span-1">
-                              {prod.product}
-                           </p>
-
-                           {/* Cantidad x Precio */}
-                           <p className="text-center sm:text-left">
-                              {prod.quantity} x {formatCurrency(prod.unitPrice)}
-                           </p>
-
-                           {/* Total por renglón */}
-                           <p className="font-semibold text-right">
-                              {formatCurrency(prod.quantity * prod.unitPrice)}
-                           </p>
-                        </div>
-                     ))}
-                  </div>
-               </div>
-
-               <div className="grid grid-cols-2 md:grid-cols-4 gap-x-4 gap-y-2 text-royal-purple-700 font-medium text-base sm:text-lg">
-                  <p className="text-left">Subtotal:</p>
-                  <p className="text-right font-bold">
-                     {formatCurrency(sale.subtotal.gross)}
-                  </p>
-
-                  <p className="text-left">Descuento:</p>
-                  <p className="text-right font-bold">
-                     {sale.discount}%
-                  </p>
-
-                  <p className="text-left">IVA:</p>
-                  <p className="text-right font-bold">
-                     {sale.iva ? "Incluido" : "No incluido"}
-                  </p>
-
-                  <p className="text-left">Tipo de precio:</p>
-                  <p className="text-right font-bold">
-                     {sale.type === "wholesale"
-                        ? "Mayorista"
-                        : sale.type === "retail"
-                        ? "Minorista"
-                        : "Mercado Libre"}
-                  </p>
-
-                  <div className="md:col-span-4 col-span-2 border-t mt-2 pt-4 flex flex-col-reverse md:flex-row items-stretch md:items-center justify-between gap-3">
+                     >
+                        <TrashIcon className="size-4" />
+                        Eliminar
+                     </button>
                      <PDFDownloadLink
                         document={<Invoice sale={sale} />}
                         fileName={`Factura_${sale._id}.pdf`}
-                        className="inline-flex items-center justify-center gap-2 px-4 sm:px-5 py-2.5 bg-royal-purple-600 hover:bg-royal-purple-700 text-white text-base sm:text-lg font-medium rounded-md transition"
+                        className="btn btn-primary"
                      >
                         {({ loading }) =>
                            loading ? (
-                              "Generando PDF..."
+                              "Generando PDF…"
                            ) : (
                               <>
-                                 <PrinterIcon className="size-5" /> Descargar
-                                 Presupuesto
+                                 <PrinterIcon className="size-4" /> Descargar presupuesto
                               </>
                            )
                         }
                      </PDFDownloadLink>
-
-                     <div>
-                        <p className="text-lg sm:text-xl font-bold text-center md:text-right">
-                           Total Neto: {formatCurrency(sale.total.net)}
-                        </p>
-                        <p className="text-lg sm:text-xl font-bold text-center md:text-right">
-                           Total Bruto: {formatCurrency(sale.total.gross)}
-                        </p>
-                     </div>
                   </div>
                </div>
-            </div>
+
+               <div className="grid gap-1 border-b border-stone-200 p-5 sm:p-6">
+                  <p className="text-xs font-semibold tracking-wide text-stone-500 uppercase">
+                     Cliente
+                  </p>
+                  <p className="text-xl font-semibold text-stone-900 break-words">
+                     {sale.client.name}
+                  </p>
+                  <p className="text-sm text-stone-500">
+                     {[sale.client.address, sale.client.city, sale.client.province]
+                        .filter(Boolean)
+                        .join(", ")}
+                     {sale.client.phoneNumber && ` · ${sale.client.phoneNumber}`}
+                  </p>
+               </div>
+
+               <div className="overflow-x-auto">
+                  <table className="data-table">
+                     <thead>
+                        <tr>
+                           <th>Producto</th>
+                           <th className="num">Cantidad</th>
+                           <th className="num">Precio unitario</th>
+                           <th className="num">Importe</th>
+                        </tr>
+                     </thead>
+                     <tbody>
+                        {sale.products.map((prod) => (
+                           <tr key={prod.product}>
+                              <td className="font-medium text-stone-900">{prod.product}</td>
+                              <td className="num">{prod.quantity}</td>
+                              <td className="num text-stone-600">
+                                 {formatCurrency(prod.unitPrice)}
+                              </td>
+                              <td className="num font-medium text-stone-900">
+                                 {formatCurrency(prod.quantity * prod.unitPrice)}
+                              </td>
+                           </tr>
+                        ))}
+                     </tbody>
+                  </table>
+               </div>
+
+               <div className="border-t border-stone-200 p-5 sm:p-6">
+               <dl className="ml-auto grid max-w-sm grid-cols-[1fr_auto] gap-x-6 gap-y-2 text-[0.95rem] tabular-nums">
+                  <dt className="text-stone-500">Subtotal</dt>
+                  <dd className="text-right text-stone-900">
+                     {formatCurrency(sale.subtotal.gross)}
+                  </dd>
+                  <dt className="text-stone-500">Descuento ({sale.discount}%)</dt>
+                  <dd className="text-right text-stone-900">
+                     {sale.discount > 0 ? `− ${formatCurrency(discountAmount)}` : "—"}
+                  </dd>
+                  <dt className="text-stone-500">IVA</dt>
+                  <dd className="text-right text-stone-900">
+                     {sale.iva ? "Incluido" : "No incluido"}
+                  </dd>
+                  <div className="col-span-2 my-1 border-t border-stone-200" aria-hidden="true" />
+                  <dt className="self-center font-semibold text-stone-900">Total bruto</dt>
+                  <dd className="text-right text-lg font-semibold text-stone-900">
+                     {formatCurrency(sale.total.gross)}
+                  </dd>
+                  <dt className="text-stone-500">Total neto</dt>
+                  <dd className="text-right font-medium text-vida-loca-800">
+                     {formatCurrency(sale.total.net)}
+                  </dd>
+               </dl>
+               </div>
+            </article>
 
             <ModalComponent isOpen={isOpen} setIsOpen={setIsOpen}>
                {confirmDelete && (

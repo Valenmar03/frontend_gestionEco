@@ -1,48 +1,31 @@
 import { useLocation, useNavigate } from "react-router-dom";
 import { Expense } from "../../types";
 import { formatCurrency, formatYMD } from "../../helpers";
-import { TrashIcon } from "@heroicons/react/24/solid";
+import RowActions from "../ui/RowActions";
 
 export default function ExpenseRow(expense: Expense) {
-  const navigate = useNavigate();
+   const navigate = useNavigate();
    const location = useLocation();
 
    return (
-      <tr className="border-b border-gray-300 odd:bg-white even:bg-caribbean-green-50">
-         <td className="px-4 py-3  whitespace-nowrap">
-            {expense.description}
+      <tr>
+         <td className="tabular-nums text-stone-600">{formatYMD(expense.date)}</td>
+         <td className="!whitespace-normal min-w-56">
+            <span className="font-medium text-stone-900">{expense.description}</span>
+            {expense.notes && (
+               <span className="block text-xs text-stone-500">{expense.notes}</span>
+            )}
          </td>
-         <td className="px-4 py-3  whitespace-nowrap">
-            {expense.category}
+         <td>
+            <span className="badge bg-stone-100 text-stone-700">{expense.category}</span>
          </td>
-         <td className="px-4 py-3  whitespace-nowrap">
-            {formatCurrency(expense.amount)} 
-         </td>
-         <td className="px-4 py-3  whitespace-nowrap">
-            {expense.notes}
-         </td>
-         <td className="px-4 py-3  whitespace-nowrap">
-            {formatYMD(expense.date)}
-         </td>
-         <td className="px-4 py-3">
-            <div className="flex justify-around gap-2  items-center">
-               <button
-                  className="bg-caribbean-green-400 hover:scale-105 text-caribbean-green-800 font-semibold px-4 py-2 rounded transition duration-200 cursor-pointer"
-                  onClick={() =>
-                     navigate(`${location.pathname}?expenseId=${expense._id}`)
-                  }
-               >
-                  Editar
-               </button>
-               <TrashIcon
-                  className="size-8 text-red-500 cursor-pointer hover:scale-110 transition"
-                  onClick={() =>
-                     navigate(
-                        `${location.pathname}?confirmDelete=${expense._id}`
-                     )
-                  }
-               />
-            </div>
+         <td className="num font-medium text-stone-900">{formatCurrency(expense.amount)}</td>
+         <td className="text-right">
+            <RowActions
+               label={expense.description}
+               onEdit={() => navigate(`${location.pathname}?expenseId=${expense._id}`)}
+               onDelete={() => navigate(`${location.pathname}?confirmDelete=${expense._id}`)}
+            />
          </td>
       </tr>
    );

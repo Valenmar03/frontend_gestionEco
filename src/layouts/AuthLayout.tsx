@@ -3,19 +3,10 @@ import { ToastContainer } from "react-toastify";
 
 export default function AuthLayout() {
    return (
-      <>
-         <header className="p-5 bg-vida-loca-200 mb-3">
-            <div className="max-w-4/5 mx-auto">
-               <img
-                  src="/LogoTexto.png"
-                  alt="Logo Ecorganico"
-                  className="w-72 mx-2"
-               />
-            </div>
-         </header>
+      <div className="flex min-h-screen flex-col items-center justify-center bg-stone-100 px-4 py-10">
+         <img src="/LogoTexto.png" alt="Ecorgánico" className="mb-8 h-12 w-auto" />
          <Outlet />
-
          <ToastContainer pauseOnHover={false} pauseOnFocusLoss={false} />
-      </>
+      </div>
    );
 }

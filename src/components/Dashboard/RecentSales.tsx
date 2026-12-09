@@ -1,5 +1,6 @@
 import { Link } from "react-router-dom";
 import type { Sale } from "../../types";
+import { channelBadge } from "../Sales/channelBadge";
 import { formatCurrency, formatDate, translateType } from "../../helpers";
 
 type Props = { sales: Sale[] };
@@ -9,51 +10,47 @@ export default function RecentSales({ sales }: Props) {
 
    if (recent.length === 0) {
       return (
-         <p className="text-sm text-gray-400 py-6 text-center">
+         <p className="py-6 text-center text-sm text-stone-500">
             Sin ventas este mes
          </p>
       );
    }
 
    return (
-      <div className="overflow-x-auto">
-         <table className="w-full text-sm">
+      <div className="-mx-5 -my-5 overflow-x-auto">
+         <table className="data-table">
             <thead>
-               <tr className="text-left text-gray-500 border-b border-gray-200">
-                  <th className="pb-2 font-medium">Cliente</th>
-                  <th className="pb-2 font-medium">Tipo</th>
-                  <th className="pb-2 font-medium text-right">Total</th>
-                  <th className="pb-2 font-medium text-right">Fecha</th>
+               <tr>
+                  <th>Cliente</th>
+                  <th>Canal</th>
+                  <th className="num">Total</th>
+                  <th className="num">Fecha</th>
                </tr>
             </thead>
-            <tbody className="divide-y divide-gray-100">
+            <tbody>
                {recent.map((sale) => (
-                  <tr key={sale._id} className="hover:bg-gray-50 transition-colors">
-                     <td className="py-2.5 pr-4 max-w-[140px] truncate font-medium text-gray-800">
-                        <Link to={`/sales/${sale._id}`} className="hover:underline">
+                  <tr key={sale._id}>
+                     <td className="max-w-[180px] truncate">
+                        <Link
+                           to={`/sales/${sale._id}`}
+                           className="font-medium text-stone-900 underline-offset-4 hover:text-vida-loca-800 hover:underline"
+                        >
                            {sale.client.name}
                         </Link>
                      </td>
-                     <td className="py-2.5 pr-4">
-                        <span className="inline-block text-xs px-2 py-0.5 rounded-full bg-gray-100 text-gray-600">
+                     <td>
+                        <span className={`badge ring-1 ${channelBadge[sale.type]}`}>
                            {translateType(sale.type)}
                         </span>
                      </td>
-                     <td className="py-2.5 text-right font-semibold text-gray-800">
+                     <td className="num font-medium text-stone-900">
                         {formatCurrency(sale.total.gross)}
                      </td>
-                     <td className="py-2.5 text-right text-gray-500">
-                        {formatDate(sale.createdAt)}
-                     </td>
+                     <td className="num text-stone-500">{formatDate(sale.createdAt)}</td>
                   </tr>
                ))}
             </tbody>
          </table>
-         <div className="mt-3">
-            <Link to="/sales" className="text-xs text-royal-purple-600 hover:underline">
-               Ver todas las ventas →
-            </Link>
-         </div>
       </div>
    );
 }

@@ -38,7 +38,7 @@ export const pages : Page[] = [
       headerTextColor: "text-vida-loca-800",
    },
    {
-      title: "Control de Stock",
+      title: "Control de stock",
       url: "/stock-management",
       description: "Administra el stock de tu negocio",
       icon: ClipboardDocumentListIcon,
@@ -86,7 +86,7 @@ export const pages : Page[] = [
       headerTextColor: "text-caribbean-green-800",
    },
    {
-      title: "Resumen Financiero",
+      title: "Resumen financiero",
       url: "/finances",
       description: "Revisá entradas y salidas",
       icon: ChartBarIcon,

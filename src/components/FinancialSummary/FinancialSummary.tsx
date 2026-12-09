@@ -12,12 +12,12 @@ import ProfitabilityMetrics from "./ProfitabilityMetrics";
 
 function SectionCard({ title, children }: { title: string; children: React.ReactNode }) {
    return (
-      <div className="bg-white rounded-xl shadow border border-black/5 p-5">
-         <h3 className="text-base font-semibold text-gray-700 mb-4 border-b border-gray-100 pb-2">
+      <section className="panel">
+         <h3 className="border-b border-stone-200 px-5 py-3.5 text-[0.95rem] font-semibold text-stone-900">
             {title}
          </h3>
-         {children}
-      </div>
+         <div className="p-5">{children}</div>
+      </section>
    );
 }
 
@@ -27,7 +27,8 @@ export default function FinancialSummary({ date }: { date: string }) {
    const { data, isLoading, error } = useFinancialSummary(+month, +year);
 
    if (isLoading) return <Spinner />;
-   if (error || !data) return <p>Error al cargar</p>;
+   if (error || !data)
+      return <p className="panel p-6 text-red-600">Error al cargar el resumen</p>;
 
    const { totalIngresosBrutos, totalIngresosNetos, totalGastos, gananciaNeta, salesByType, expenses } = data;
 
@@ -37,11 +38,11 @@ export default function FinancialSummary({ date }: { date: string }) {
    );
 
    return (
-      <div className="space-y-6 mt-6">
+      <div className="space-y-6">
 
          {/* Stat disclosures existentes */}
-         <div className="grid grid-cols-1 lg:grid-cols-2 xl:grid-cols-3 gap-5">
-            <StatDisclosure title="Ingresos Brutos" value={totalIngresosBrutos} tone="blue">
+         <div className="grid grid-cols-1 items-start gap-4 sm:grid-cols-2 xl:grid-cols-3">
+            <StatDisclosure title="Ingresos brutos" value={totalIngresosBrutos}>
                {cantVentas === 0 ? (
                   <p className="text-sm">No hay ventas este mes.</p>
                ) : (
@@ -49,7 +50,7 @@ export default function FinancialSummary({ date }: { date: string }) {
                )}
             </StatDisclosure>
 
-            <StatDisclosure title="Ingresos Netos" value={totalIngresosNetos} tone="green">
+            <StatDisclosure title="Ingresos netos" value={totalIngresosNetos}>
                {cantVentas === 0 ? (
                   <p className="text-sm">No hay ventas este mes.</p>
                ) : (
@@ -57,14 +58,14 @@ export default function FinancialSummary({ date }: { date: string }) {
                )}
             </StatDisclosure>
 
-            <StatDisclosure title="Gastos Mensuales" value={totalGastos} tone="red">
+            <StatDisclosure title="Gastos del mes" value={totalGastos}>
                <ExpensesList expenses={expenses} />
             </StatDisclosure>
 
             <StatDisclosure
-               title="Ganancia Neta"
+               title="Ganancia neta"
                value={gananciaNeta}
-               tone={gananciaNeta >= 0 ? "green" : "red"}
+               tone={gananciaNeta >= 0 ? "positive" : "negative"}
             >
                <div className="space-y-1">
                   <p>
@@ -82,7 +83,7 @@ export default function FinancialSummary({ date }: { date: string }) {
                </div>
             </StatDisclosure>
 
-            <StatDisclosure title="Cantidad de Ventas" value={cantVentas} tone="purple" format={false}>
+            <StatDisclosure title="Cantidad de ventas" value={cantVentas} format={false}>
                <ul className="list-disc pl-5">
                   <li>Total de ventas: <b>{cantVentas}</b></li>
                   <li>
@@ -105,7 +106,7 @@ export default function FinancialSummary({ date }: { date: string }) {
          </SectionCard>
 
          {/* Ventas por canal + márgenes */}
-         <div className="grid grid-cols-1 xl:grid-cols-2 gap-5">
+         <div className="grid grid-cols-1 gap-6 xl:grid-cols-2">
             <SectionCard title="Ventas brutas vs netas por canal">
                <SalesAnalyticsChart salesByType={salesByType!} />
             </SectionCard>

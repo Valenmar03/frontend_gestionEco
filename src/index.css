@@ -81,6 +81,112 @@
    --color-caribbean-green-900: #045044;
    --color-caribbean-green-950: #012d28;
 }
+@layer base {
+   html {
+      -webkit-font-smoothing: antialiased;
+   }
+   body {
+      background: var(--color-stone-100);
+      color: var(--color-stone-800);
+   }
+   ::selection {
+      background: var(--color-vida-loca-200);
+      color: var(--color-vida-loca-950);
+   }
+   :focus-visible {
+      outline: 2px solid var(--color-vida-loca-600);
+      outline-offset: 2px;
+   }
+   input,
+   select,
+   textarea {
+      caret-color: var(--color-vida-loca-700);
+   }
+   button:not(:disabled),
+   [role="button"]:not(:disabled) {
+      cursor: pointer;
+   }
+   * {
+      scrollbar-color: var(--color-stone-300) transparent;
+   }
+}
+
+@layer components {
+   /* Superficie base de cada bloque de contenido */
+   .panel {
+      @apply rounded-xl border border-stone-200 bg-white shadow-[0_1px_2px_rgb(28_25_23/0.04)];
+   }
+
+   /* Botones */
+   .btn {
+      @apply inline-flex items-center justify-center gap-2 rounded-lg px-4 py-2.5 text-[0.95rem] font-semibold whitespace-nowrap transition-colors duration-150 disabled:cursor-not-allowed disabled:opacity-50;
+   }
+   .btn-primary {
+      @apply bg-vida-loca-700 text-white hover:bg-vida-loca-800 active:bg-vida-loca-900;
+   }
+   .btn-secondary {
+      @apply border border-stone-300 bg-white text-stone-700 hover:bg-stone-50 hover:border-stone-400;
+   }
+   .btn-danger {
+      @apply bg-red-600 text-white hover:bg-red-700;
+   }
+   .icon-btn {
+      @apply inline-flex size-9 items-center justify-center rounded-lg text-stone-500 transition-colors duration-150 hover:bg-stone-100 hover:text-stone-900;
+   }
+   .icon-btn-danger {
+      @apply hover:bg-red-50 hover:text-red-600;
+   }
+
+   /* Formularios */
+   .field-label {
+      @apply text-sm font-semibold text-stone-700;
+   }
+   .field {
+      @apply w-full rounded-lg border border-stone-300 bg-white px-3 py-2.5 text-base text-stone-900 placeholder:text-stone-400 transition-[border-color,box-shadow] duration-150 focus:border-vida-loca-600 focus:ring-3 focus:ring-vida-loca-600/15 focus:outline-none;
+   }
+   .field-error {
+      @apply border-red-500 focus:border-red-500 focus:ring-red-500/15;
+   }
+   .field-error-text {
+      @apply text-sm text-red-600;
+   }
+
+   /* Tablas */
+   .data-table {
+      @apply w-full text-left text-[0.95rem];
+   }
+   .data-table thead th {
+      @apply relative border-b border-stone-200 bg-stone-50 px-4 py-3 text-xs font-semibold tracking-wide text-stone-500 uppercase whitespace-nowrap;
+   }
+   .data-table tbody td {
+      @apply border-b border-stone-100 px-4 py-3 align-middle whitespace-nowrap;
+   }
+   .data-table tbody tr {
+      @apply transition-colors duration-100 hover:bg-stone-50;
+   }
+   .data-table tbody tr:last-child td {
+      @apply border-b-0;
+   }
+   .data-table .num {
+      @apply text-right tabular-nums;
+   }
+   /* En móvil la primera columna queda fija al desplazar la tabla */
+   .data-table .sticky-col {
+      @apply sticky left-0 z-[1] bg-white shadow-[1px_0_0_var(--color-stone-100)];
+   }
+   .data-table thead th.sticky-col {
+      @apply bg-stone-50;
+   }
+   .data-table tbody tr:hover .sticky-col {
+      @apply bg-stone-50;
+   }
+
+   /* Etiquetas de estado */
+   .badge {
+      @apply inline-flex items-center gap-1.5 rounded-full px-2.5 py-0.5 text-xs font-semibold whitespace-nowrap;
+   }
+}
+
 @keyframes coin-flip {
    0%,
    100% {

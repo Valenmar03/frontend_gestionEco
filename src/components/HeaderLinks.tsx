@@ -2,25 +2,42 @@ import { Link, useLocation } from "react-router-dom";
 import { Page } from "../data";
 
 type HeaderLinksProps = Pick<Page, "title" | "url" | "icon"> & {
-  collapsed?: boolean;
+   collapsed?: boolean;
+   onNavigate?: () => void;
 };
 
-export default function HeaderLinks({ title, url, icon: Icon, collapsed = false }: HeaderLinksProps) {
-  const { pathname } = useLocation();
-  const isFocus = url === "/" ? pathname === "/" : pathname.startsWith(url);
+export default function HeaderLinks({
+   title,
+   url,
+   icon: Icon,
+   collapsed = false,
+   onNavigate,
+}: HeaderLinksProps) {
+   const { pathname } = useLocation();
+   const isActive = url === "/" ? pathname === "/" : pathname.startsWith(url);
 
-  return (
-    <Link
-      to={url}
-      className={[
-        "w-full text-white cursor-pointer duration-200 shadow-sm flex items-center",
-        collapsed ? "justify-center gap-0 py-4 px-0" : "gap-3 py-4 px-7 text-xl",
-        isFocus ? "bg-vida-loca-500" : "hover:bg-vida-loca-500",
-      ].join(" ")}
-      title={collapsed ? title : undefined} // tooltip útil cuando está colapsado
-    >
-      <Icon className={collapsed ? "size-6" : "size-6"} />
-      {!collapsed && <span className="whitespace-nowrap">{title}</span>}
-    </Link>
-  );
+   return (
+      <Link
+         to={url}
+         onClick={onNavigate}
+         aria-current={isActive ? "page" : undefined}
+         title={collapsed ? title : undefined}
+         className={[
+            "flex items-center gap-3 rounded-lg py-2.5 text-[0.95rem] transition-colors duration-150",
+            collapsed ? "sm:justify-center sm:px-0 px-3" : "px-3",
+            isActive
+               ? "bg-white/12 font-semibold text-white"
+               : "text-vida-loca-100/80 hover:bg-white/6 hover:text-white",
+         ].join(" ")}
+      >
+         <Icon
+            className={`size-5 shrink-0 ${
+               isActive ? "text-lima-300" : "text-vida-loca-300/80"
+            }`}
+         />
+         <span className={`whitespace-nowrap ${collapsed ? "sm:sr-only" : ""}`}>
+            {title}
+         </span>
+      </Link>
+   );
 }

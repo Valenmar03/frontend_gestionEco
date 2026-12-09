@@ -55,7 +55,7 @@ export default function ClientForm({ setIsOpen }: ClientFormProps) {
          <input
             type="submit"
             value="Añadir Cliente"
-            className="bg-flirt-600 hover:bg-flirt-600/80  text-white w-full rounded-md p-2 text-2xl font-bold cursor-pointer duration-200"
+            className="btn btn-primary w-full"
          />
       </form>
    );

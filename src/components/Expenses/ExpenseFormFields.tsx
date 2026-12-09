@@ -11,18 +11,18 @@ export default function ExpenseFormFields({
    register,
 }: ExpenseFormProps) {
    return (
-      <div className="space-y-6">
+      <div className="space-y-5">
          {/* Descripción */}
-         <div className="flex flex-col space-y-2">
-            <label htmlFor="description" className="text-xl font-semibold">
+         <div className="flex flex-col gap-1.5">
+            <label htmlFor="description" className="field-label">
                Descripción
             </label>
             <input
                id="description"
                type="text"
                placeholder="Ej: Combustible, viáticos, mantenimiento…"
-               className={`p-3 text-xl bg-gray-100 rounded outline-vida-loca-600 ${
-                  errors.description ? "border-l-4 border-red-600" : ""
+               className={`field ${
+                  errors.description ? "field-error" : ""
                }`}
                {...register("description", {
                   required: "Este campo es obligatorio",
@@ -33,7 +33,7 @@ export default function ExpenseFormFields({
                })}
             />
             {errors.description && (
-               <p className="text-red-600 text-sm">
+               <p className="field-error-text">
                   {errors.description.message}
                </p>
             )}
@@ -41,16 +41,16 @@ export default function ExpenseFormFields({
 
          {/* Monto y Fecha */}
          <div className="flex flex-col sm:flex-row gap-4">
-            <div className="flex flex-col space-y-2 w-full sm:w-1/2">
-               <label htmlFor="amount" className="text-xl font-semibold">
+            <div className="flex flex-col gap-1.5 w-full sm:w-1/2">
+               <label htmlFor="amount" className="field-label">
                   Monto
                </label>
                <input
                   id="amount"
                   type="number"
                   placeholder="Ej: 12500"
-                  className={`p-3 text-xl bg-gray-100 rounded outline-vida-loca-600 ${
-                     errors.amount ? "border-l-4 border-red-600" : ""
+                  className={`field ${
+                     errors.amount ? "field-error" : ""
                   }`}
                   {...register("amount", {
                      valueAsNumber: true,
@@ -59,71 +59,71 @@ export default function ExpenseFormFields({
                   })}
                />
                {errors.amount && (
-                  <p className="text-red-600 text-sm">
+                  <p className="field-error-text">
                      {errors.amount.message as string}
                   </p>
                )}
             </div>
 
-            <div className="flex flex-col space-y-2 w-full sm:w-1/2">
-               <label htmlFor="date" className="text-xl font-semibold">
+            <div className="flex flex-col gap-1.5 w-full sm:w-1/2">
+               <label htmlFor="date" className="field-label">
                   Fecha
                </label>
                <input
                   id="date"
                   type="date"
-                  className={`p-3 text-xl bg-gray-100 rounded outline-vida-loca-600 ${
-                     errors.date ? "border-l-4 border-red-600" : ""
+                  className={`field ${
+                     errors.date ? "field-error" : ""
                   }`}
                   {...register("date", {
                      required: "La fecha es obligatoria",
                   })}
                />
                {errors.date && (
-                  <p className="text-red-600 text-sm">{errors.date.message}</p>
+                  <p className="field-error-text">{errors.date.message}</p>
                )}
             </div>
          </div>
 
          {/* Categoría y Notas */}
          <div className="flex flex-col sm:flex-row gap-4">
-            <div className="flex flex-col space-y-2 w-full sm:w-1/2">
-               <label htmlFor="category" className="text-xl font-semibold">
+            <div className="flex flex-col gap-1.5 w-full sm:w-1/2">
+               <label htmlFor="category" className="field-label">
                   Categoría
                </label>
                <input
                   id="category"
                   type="text"
                   placeholder="Ej: Transporte, Servicios, Insumos…"
-                  className={`p-3 text-xl bg-gray-100 rounded outline-vida-loca-600 ${
-                     errors.category ? "border-l-4 border-red-600" : ""
+                  className={`field ${
+                     errors.category ? "field-error" : ""
                   }`}
                   {...register("category", {
                      required: "La categoría es obligatoria",
                   })}
                />
                {errors.category && (
-                  <p className="text-red-600 text-sm">
+                  <p className="field-error-text">
                      {errors.category.message}
                   </p>
                )}
             </div>
 
-            <div className="flex flex-col space-y-2 w-full sm:w-1/2">
-               <label htmlFor="notes" className="text-xl font-semibold">
+            <div className="flex flex-col gap-1.5 w-full sm:w-1/2">
+               <label htmlFor="notes" className="field-label">
                   Notas
                </label>
                <textarea
                   id="notes"
                   rows={3}
                   placeholder="Detalles adicionales (opcional)"
-                  className={`p-3 text-xl bg-gray-100 rounded outline-vida-loca-600 ${
-                     errors.notes ? "border-l-4 border-red-600" : ""
+                  className={`field ${
+                     errors.notes ? "field-error" : ""
                   }`}
                   {...register("notes")}
                />
                {errors.notes && (
-                  <p className="text-red-600 text-sm">{errors.notes.message}</p>
+                  <p className="field-error-text">{errors.notes.message}</p>
                )}
             </div>
          </div>

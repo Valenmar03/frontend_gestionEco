@@ -54,7 +54,7 @@ export default function UpdateExpenseForm({expense, setIsOpen} : UpdateExpenseFo
       <input
           type="submit"
           value="Actualizar Gasto"
-          className="bg-caribbean-green-600 hover:bg-caribbean-green-600  text-white w-full rounded-md p-2 text-2xl font-bold cursor-pointer duration-200"
+          className="btn btn-primary w-full"
       />
     </form>
   )

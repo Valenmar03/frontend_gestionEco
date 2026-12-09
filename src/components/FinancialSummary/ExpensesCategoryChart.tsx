@@ -13,11 +13,11 @@ import { formatCurrency } from "../../helpers";
 
 type Props = { expenses: Expense[] | undefined };
 
-const COLORS = ["#e11d48", "#f97316", "#eab308", "#8b5cf6", "#06b6d4", "#10b981", "#64748b"];
+const COLORS = ["#599631"];
 
 export default function ExpensesCategoryChart({ expenses }: Props) {
    if (!expenses?.length)
-      return <p className="text-sm text-gray-400 text-center py-8">Sin gastos este mes</p>;
+      return <p className="text-sm text-stone-400 text-center py-8">Sin gastos este mes</p>;
 
    const byCategory = expenses.reduce<Record<string, number>>((acc, e) => {
       const cat = e.category || "Sin categoría";

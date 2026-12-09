@@ -1,41 +1,41 @@
-import { useNavigate } from "react-router-dom";
+import { useLocation, useNavigate } from "react-router-dom";
 import { Client } from "../../types";
-import { TrashIcon } from "@heroicons/react/20/solid";
+import RowActions from "../ui/RowActions";
 
 type ClientCardProps = {
    client: Client;
 };
 export default function ClientCard({ client }: ClientCardProps) {
    const navigate = useNavigate();
+   const location = useLocation();
 
    return (
-      <tr className="border-b border-gray-300 odd:bg-white even:bg-flirt-100">
-         <td className="px-4 py-3  whitespace-nowrap">{client.name}</td>
-         <td className="px-4 py-3  whitespace-nowrap">{client.phoneNumber}</td>
-         <td className="px-4 py-3  whitespace-nowrap">{client.address}</td>
-         <td className="px-4 py-3  whitespace-nowrap">{client.cuil}</td>
-         <td className="px-4 py-3  whitespace-nowrap">{client.cp}</td>
-         <td className="px-4 py-3  whitespace-nowrap">{client.province}</td>
-         <td className="px-4 py-3  whitespace-nowrap">{client.city}</td>
-         <td className="px-4 py-3">
-            <div className="flex justify-between gap-2 items-center">
-               <button
-                  className=" text-flirt-950 text-lg font-semibold mx-auto bg-flirt-500 p-2 rounded-md w-full cursor-pointer hover:scale-105 duration-200"
-                  onClick={() => {
-                     navigate(location.pathname + `?clientId=${client._id}`);
-                  }}
-               >
-                  Editar
-               </button>
-               <TrashIcon
-                  className="size-12 text-red-500 cursor-pointer hover:scale-110 duration-200"
-                  onClick={() => {
-                     navigate(
-                        location.pathname + `?confirmDelete=${client._id}`
-                     );
-                  }}
-               />
-            </div>
+      <tr>
+         <td className="sticky-col font-medium text-stone-900">{client.name}</td>
+         <td className="tabular-nums">
+            <a
+               href={`tel:${client.phoneNumber}`}
+               className="text-stone-700 underline-offset-4 hover:text-vida-loca-800 hover:underline"
+            >
+               {client.phoneNumber}
+            </a>
+         </td>
+         <td className="text-stone-700">{client.address}</td>
+         <td className="text-stone-700">
+            {client.city}
+            <span className="block text-xs text-stone-500">
+               {client.province} · CP {client.cp}
+            </span>
+         </td>
+         <td className="tabular-nums text-stone-700">{client.cuil}</td>
+         <td className="text-right">
+            <RowActions
+               label={client.name}
+               onEdit={() => navigate(location.pathname + `?clientId=${client._id}`)}
+               onDelete={() =>
+                  navigate(location.pathname + `?confirmDelete=${client._id}`)
+               }
+            />
          </td>
       </tr>
    );

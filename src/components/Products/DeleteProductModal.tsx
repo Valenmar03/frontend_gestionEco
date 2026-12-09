@@ -31,8 +31,8 @@ export default function DeleteProductModal({product, setIsOpen} : DeleteProductM
 
    return (
       <>
-         <h2 className="text-3xl font-bold ">Eliminar Producto</h2>
-         <p className="mt-2 text-xl opacity-80">
+         <h2 className="text-xl font-semibold text-stone-900">Eliminar producto</h2>
+         <p className="mt-1 text-[0.95rem] text-stone-500">
             ¿Está seguro que desea eliminar{" "}
             <span className="font-semibold">
                {`${product?.type} x ${product?.weight}${
@@ -43,13 +43,13 @@ export default function DeleteProductModal({product, setIsOpen} : DeleteProductM
          </p>
          <button
             onClick={() => setIsOpen(false)}
-            className="absolute top-2 right-2"
+            className="icon-btn absolute top-4 right-4" aria-label="Cerrar"
          >
-            <XMarkIcon className="size-6 cursor-pointer hover:text-red-600 duration-200" />
+            <XMarkIcon className="size-5" />
          </button>
-         <div className="flex gap-4 mt-4">
+         <div className="mt-6 flex flex-row-reverse justify-start gap-3">
             <button
-               className="bg-red-600 hover:bg-red-700 text-white px-6 py-2 rounded-md cursor-pointer text-lg duration-200"
+               className="btn btn-danger"
                onClick={() => {
                   setIsOpen(false);
                   handleDelete()
@@ -58,7 +58,7 @@ export default function DeleteProductModal({product, setIsOpen} : DeleteProductM
                Eliminar
             </button>
             <button
-               className="bg-gray-500 hover:bg-gray-600 text-white px-6 py-2 rounded-md cursor-pointer text-lg duration-200"
+               className="btn btn-secondary"
                onClick={() => setIsOpen(false)}
             >
                Cancelar

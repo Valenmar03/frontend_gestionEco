@@ -6,7 +6,9 @@ import { useLocation, useNavigate } from "react-router-dom";
 import Spinner from "../Spinner";
 import ClientCard from "./ClientCard";
 import ModalComponent from "../ModalComponent";
-import { MagnifyingGlassIcon, XMarkIcon } from "@heroicons/react/20/solid";
+import SearchInput from "../ui/SearchInput";
+import ModalHeader from "../ui/ModalHeader";
+import EmptyRow from "../ui/EmptyRow";
 import UpdateClientForm from "./UpdateClientForm";
 import DeleteClientModal from "./DeleteClientModal";
 
@@ -52,65 +54,65 @@ export default function ClientList() {
    );
 
    if (isLoading) return <Spinner />;
-   if (isError) return <p>Error al cargar los productos</p>;
+   if (isError)
+      return <p className="panel p-6 text-red-600">Error al cargar los clientes</p>;
    return (
       <>
-         <div className="flex items-center mb-2 divide-x-2 divide-gray-300 justify-end mt-10">
-            <input
-               type="text"
-               className=" bg-gray-200 p-3 rounded-l-md"
-               value={search}
-               onChange={(e) => setSearch(e.target.value)}
-               placeholder="Busqueda por nombre"
-            />
-            <MagnifyingGlassIcon className="size-12 text-gray-500 bg-gray-200 p-2 rounded-r-md" />
-         </div>
-         <div className="w-full overflow-x-auto">
-            <table className="min-w-[700px] sm:min-w-full text-lg text-left mt-4">
-               <thead className="bg-gray-100 text-xl">
-                  <tr>
-                     <th className="px-4 py-2">Cliente</th>
-                     <th className="px-4 py-2">Telefono</th>
-                     <th className="px-4 py-2">Direccion</th>
-                     <th className="px-4 py-2">CUIL</th>
-                     <th className="px-4 py-2">CP</th>
-                     <th className="px-4 py-2">Provincia</th>
-                     <th className="px-4 py-2">Ciudad</th>
-                     <th className="px-4 py-2">Acciones</th>
-                  </tr>
-               </thead>
-               <tbody>
-                  {data ? (
-                     filteredClients!.map((client) => (
-                        <ClientCard key={client._id} client={client} />
-                     ))
-                  ) : (
-                     <p>No hay clientes</p>
-                  )}
-               </tbody>
-            </table>
+         <div className="panel overflow-hidden">
+            <div className="flex flex-col gap-3 border-b border-stone-200 p-4 sm:flex-row sm:items-center sm:justify-between">
+               <p className="text-sm text-stone-500">{filteredClients.length} clientes</p>
+               <SearchInput
+                  value={search}
+                  onChange={setSearch}
+                  placeholder="Buscar por nombre"
+               />
+            </div>
+            <div className="w-full overflow-x-auto">
+               <table className="data-table">
+                  <thead>
+                     <tr>
+                        <th className="sticky-col">Cliente</th>
+                        <th>Teléfono</th>
+                        <th>Dirección</th>
+                        <th>Localidad</th>
+                        <th>CUIL</th>
+                        <th className="text-right">
+                           <span className="sr-only">Acciones</span>
+                        </th>
+                     </tr>
+                  </thead>
+                  <tbody>
+                     {filteredClients.length ? (
+                        filteredClients.map((client) => (
+                           <ClientCard key={client._id} client={client} />
+                        ))
+                     ) : (
+                        <EmptyRow colSpan={6}>
+                           No hay clientes que coincidan con la búsqueda
+                        </EmptyRow>
+                     )}
+                  </tbody>
+               </table>
+            </div>
          </div>
          <ModalComponent isOpen={isOpen} setIsOpen={setIsOpen}>
-            {clientId && (
+            {clientId && client && (
                <>
-                  <h2 className="text-3xl font-bold text-flirt-700">
-                     Editar Cliente
-                  </h2>
-                  <p className="mt-2 text-lg opacity-80 text-flirt-700/80">
-                     Esta por editar a{" "}
-                     <span className="font-semibold">{client?.name}</span>
-                  </p>
-                  <button
-                     onClick={() => setIsOpen(false)}
-                     className="absolute top-2 right-2"
-                  >
-                     <XMarkIcon className="size-6 cursor-pointer hover:text-red-600 duration-200" />
-                  </button>
-                  <UpdateClientForm client={client!} setIsOpen={setIsOpen} />
+                  <ModalHeader
+                     title="Editar cliente"
+                     description={
+                        <>
+                           Estás editando a{" "}
+                           <span className="font-medium text-stone-800">{client.name}</span>.
+                        </>
+                     }
+                     onClose={() => setIsOpen(false)}
+                  />
+                  <UpdateClientForm client={client} setIsOpen={setIsOpen} />
                </>
             )}
-            {confirmDelete && (
-               <DeleteClientModal client={client!} setIsOpen={setIsOpen} />
+            {confirmDelete && client && (
+               <DeleteClientModal client={client} setIsOpen={setIsOpen} />
             )}
          </ModalComponent>
       </>

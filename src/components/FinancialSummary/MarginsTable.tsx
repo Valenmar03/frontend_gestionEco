@@ -17,9 +17,9 @@ function pct(part: number, total: number) {
 
 function MarginBadge({ value }: { value: number }) {
    const color =
-      value >= 30 ? "text-green-600 bg-green-50" :
-      value >= 15 ? "text-amber-600 bg-amber-50" :
-      "text-red-600 bg-red-50";
+      value >= 30 ? "text-vida-loca-800 bg-vida-loca-50" :
+      value >= 15 ? "text-amber-800 bg-amber-50" :
+      "text-red-700 bg-red-50";
    return (
       <span className={`inline-block px-2 py-0.5 rounded text-xs font-semibold ${color}`}>
          {value.toFixed(1)}%
@@ -41,7 +41,7 @@ export default function MarginsTable({ salesByType, totalBruto }: Props) {
       <div className="overflow-x-auto">
          <table className="w-full text-sm">
             <thead>
-               <tr className="text-left text-gray-500 border-b border-gray-200">
+               <tr className="text-left text-stone-500 border-b border-stone-200">
                   <th className="pb-2 font-medium">Canal</th>
                   <th className="pb-2 font-medium text-center">Ventas</th>
                   <th className="pb-2 font-medium text-right">Bruto</th>
@@ -50,25 +50,25 @@ export default function MarginsTable({ salesByType, totalBruto }: Props) {
                   <th className="pb-2 font-medium text-right">% del total</th>
                </tr>
             </thead>
-            <tbody className="divide-y divide-gray-100">
+            <tbody className="divide-y divide-stone-100">
                {rows.map((r) => {
                   const margin = r.bruto > 0 ? (r.neto / r.bruto) * 100 : 0;
                   return (
-                     <tr key={r.label} className="hover:bg-gray-50">
-                        <td className="py-2.5 font-medium text-gray-800">{r.label}</td>
-                        <td className="py-2.5 text-center text-gray-600">{r.qty}</td>
-                        <td className="py-2.5 text-right text-gray-700">{formatCurrency(r.bruto)}</td>
-                        <td className="py-2.5 text-right text-gray-700">{formatCurrency(r.neto)}</td>
+                     <tr key={r.label} className="hover:bg-stone-50">
+                        <td className="py-2.5 font-medium text-stone-800">{r.label}</td>
+                        <td className="py-2.5 text-center text-stone-600">{r.qty}</td>
+                        <td className="py-2.5 text-right text-stone-700">{formatCurrency(r.bruto)}</td>
+                        <td className="py-2.5 text-right text-stone-700">{formatCurrency(r.neto)}</td>
                         <td className="py-2.5 text-right">
-                           {r.bruto > 0 ? <MarginBadge value={margin} /> : <span className="text-gray-300">—</span>}
+                           {r.bruto > 0 ? <MarginBadge value={margin} /> : <span className="text-stone-300">—</span>}
                         </td>
-                        <td className="py-2.5 text-right text-gray-500">{pct(r.bruto, totalBruto)}</td>
+                        <td className="py-2.5 text-right text-stone-500">{pct(r.bruto, totalBruto)}</td>
                      </tr>
                   );
                })}
             </tbody>
-            <tfoot className="border-t-2 border-gray-300">
-               <tr className="font-semibold text-gray-800">
+            <tfoot className="border-t-2 border-stone-300">
+               <tr className="font-semibold text-stone-800">
                   <td className="pt-2.5">Total</td>
                   <td className="pt-2.5 text-center">{totalQty}</td>
                   <td className="pt-2.5 text-right">{formatCurrency(totalBruto)}</td>
@@ -76,7 +76,7 @@ export default function MarginsTable({ salesByType, totalBruto }: Props) {
                   <td className="pt-2.5 text-right">
                      {totalBruto > 0 ? <MarginBadge value={(totalNeto / totalBruto) * 100} /> : "—"}
                   </td>
-                  <td className="pt-2.5 text-right text-gray-400">100%</td>
+                  <td className="pt-2.5 text-right text-stone-400">100%</td>
                </tr>
             </tfoot>
          </table>

@@ -1,5 +1,29 @@
 import { Product } from "../../types";
 import { useLocation, useNavigate } from "react-router-dom";
+import { AdjustmentsHorizontalIcon } from "@heroicons/react/20/solid";
+
+function StockBadge({ stock }: { stock: number }) {
+   if (stock === 0)
+      return (
+         <span className="badge bg-red-50 text-red-700 ring-1 ring-red-600/15">
+            <span className="size-1.5 rounded-full bg-red-500" aria-hidden="true" />
+            Agotado
+         </span>
+      );
+   if (stock < 10)
+      return (
+         <span className="badge bg-amber-50 text-amber-800 ring-1 ring-amber-600/20">
+            <span className="size-1.5 rounded-full bg-amber-500" aria-hidden="true" />
+            Poco stock
+         </span>
+      );
+   return (
+      <span className="badge bg-vida-loca-50 text-vida-loca-800 ring-1 ring-vida-loca-700/15">
+         <span className="size-1.5 rounded-full bg-vida-loca-500" aria-hidden="true" />
+         Disponible
+      </span>
+   );
+}
 
 export default function StockCard(product: Product) {
    const navigate = useNavigate();
@@ -7,34 +31,24 @@ export default function StockCard(product: Product) {
 
    const { _id, type, weight, stock, haveWeight } = product;
    return (
-      <tr className="border-b border-gray-300 odd:bg-white even:bg-orange-100">
-         <td className="px-4 py-3 whitespace-nowrap">
-            {type} x {weight} {haveWeight ? "Kg." : "mL."}
+      <tr>
+         <td className="sticky-col font-medium text-stone-900">
+            {type} x {weight} {haveWeight ? "kg" : "mL"}
          </td>
-         <td className="px-4 py-3 whitespace-nowrap">{stock}</td>
-         <td className="px-4 py-3 whitespace-nowrap text-lg hidden md:table-cell">
-            {stock === 0 ? (
-               <span className="inline-flex items-center justify-center rounded-md px-3 py-1  font-semibold bg-red-200 text-red-700">
-                  Agotado
-               </span>
-            ) : stock < 10 ? (
-               <span className="inline-flex items-center justify-center rounded-md px-3 py-1  font-semibold bg-yellow-200 text-yellow-700">
-                  Poco Stock
-               </span>
-            ) : (
-               <span className="inline-flex items-center justify-center rounded-md px-3 py-1  font-semibold bg-green-200 text-green-700">
-                  Disponible
-               </span>
-            )}
+         <td className="num font-semibold text-stone-900">{stock}</td>
+         <td>
+            <StockBadge stock={stock} />
          </td>
-         <td className="px-4 py-3">
+         <td className="text-right">
             <button
-               className="w-full md:w-auto text-orange-700 font-semibold text-base md:text-lg bg-orange-400/70 px-3 py-2 rounded-md hover:scale-105 transition duration-200 cursor-pointer"
+               type="button"
+               className="btn btn-secondary px-3 py-1.5 text-sm"
                onClick={() => {
                   navigate(location.pathname + `?productId=${_id}`);
                }}
             >
-               Stock Individual
+               <AdjustmentsHorizontalIcon className="size-4 text-stone-500" />
+               Corregir stock
             </button>
          </td>
       </tr>

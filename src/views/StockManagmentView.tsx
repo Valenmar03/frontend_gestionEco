@@ -9,10 +9,13 @@ import { AddStockForm } from "../types";
 import MasiveStockForm from "../components/Stock/MasiveStockForm";
 import Spinner from "../components/Spinner";
 import { pages } from "../data";
-import { MagnifyingGlassIcon } from "@heroicons/react/20/solid";
+import { TruckIcon } from "@heroicons/react/20/solid";
+import PageHeader from "../components/ui/PageHeader";
+import ModalHeader from "../components/ui/ModalHeader";
+import SearchInput from "../components/ui/SearchInput";
 
 export default function StockManagmentView() {
-   const page = pages.filter((page) => page.title === "Control de Stock")[0];
+   const page = pages.filter((page) => page.title === "Control de stock")[0];
    const [isOpen, setIsOpen] = useState(false);
    const [search, setSearch] = useState("");
 
@@ -63,54 +66,43 @@ export default function StockManagmentView() {
 
    return (
       <>
-         <div className="flex flex-col md:flex-row md:justify-end items-center gap-5">
-            <div className="mx-auto">
-               <h1 className="text-center text-6xl font-bold text-orange-400">
-                  {page.title}
-               </h1>
-               <h2 className="text-center text-2xl mt-2 text-orange-400/80">
-                  {page.description}
-               </h2>
-            </div>
-            <div className="">
+         <PageHeader
+            title={page.title}
+            description="Unidades disponibles de cada presentación"
+            actions={
                <button
                   onClick={() => setIsOpen(true)}
-                  className={`px-6 py-2 text-2xl bg-orange-400/70 text-orange-700 font-semibold rounded-lg hover:bg-orange-400/80 cursor-pointer duration-200 ${
-                     isLoading || (isError && "disabled disabled:opacity-55")
-                  }`}
+                  disabled={isLoading || isError}
+                  className="btn btn-primary w-full sm:w-auto"
                >
-                  Realicé un pedido
+                  <TruckIcon className="size-5" />
+                  Cargar pedido recibido
                </button>
-            </div>
-         </div>
+            }
+         />
          <div>
             {isLoading ? (
                <Spinner />
             ) : isError ? (
-               <p>Error al cargar los productos</p>
+               <p className="panel p-6 text-red-600">Error al cargar los productos</p>
             ) : (
                data && <StockList data={data} />
             )}
          </div>
          <ModalComponent isOpen={isOpen} setIsOpen={setIsOpen}>
-            <h2 className="text-3xl font-bold text-orange-500">
-               Realicé un pedido
-            </h2>
-            <p className="text-orange-500/80">
-               Ingrese que cantidad (en unidades) de cada producto pidió
-            </p>
-            <div className="flex items-center mb-2 divide-x-2 divide-gray-300 mt-10">
-               <input
-                  type="text"
-                  className=" bg-gray-200 p-3 rounded-l-md"
-                  value={search}
-                  onChange={(e) => setSearch(e.target.value)}
-                  placeholder="Busqueda por producto"
-               />
-               <MagnifyingGlassIcon className="size-12 text-gray-500 bg-gray-200 p-2 rounded-r-md" />
-            </div>
+            <ModalHeader
+               title="Cargar pedido recibido"
+               description="Ingresá cuántas unidades llegaron de cada producto. Se suman al stock actual."
+               onClose={() => setIsOpen(false)}
+            />
+            <SearchInput
+               value={search}
+               onChange={setSearch}
+               placeholder="Buscar producto"
+               className="sm:w-full"
+            />
             <form
-               className=" mt-3 flex flex-col sm:grid sm:grid-cols-2 gap-3"
+               className="mt-4 flex flex-col gap-3 sm:grid sm:grid-cols-2"
                onSubmit={handleSubmit(handleForm)}
                noValidate
             >
@@ -121,11 +113,9 @@ export default function StockManagmentView() {
                      errors={errors}
                   />
                )}
-               <input
-                  type="submit"
-                  value="Agregar Pedido"
-                  className="bg-orange-500 hover:bg-orange-600 mt-3 col-span-2 text-white w-4/5 mx-auto rounded-md p-2 text-2xl font-bold cursor-pointer duration-200"
-               />
+               <button type="submit" className="btn btn-primary col-span-2 mt-3 w-full">
+                  Sumar al stock
+               </button>
             </form>
          </ModalComponent>
       </>
