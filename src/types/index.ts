@@ -92,11 +92,12 @@ export const saleSchema = z.object({
         net: z.number()
     }),    
     type: saleTypeSchema,
+    fecha: z.string(),
     createdAt: z.string(),
     updatedAt: z.string(),
 })
 export type Sale = z.infer<typeof saleSchema>
-export type CreateSaleForm = Pick<Sale, 'client' | 'discount' | 'iva' | 'products' | 'type' >
+export type CreateSaleForm = Pick<Sale, 'client' | 'discount' | 'iva' | 'products' | 'type' > & { fecha?: string }
 export type SaleType = z.infer<typeof saleTypeSchema>
 
 
@@ -112,3 +113,10 @@ export const expenseSchema = z.object({
 })
 export type Expense = z.infer<typeof expenseSchema>
 export type CreateExpenseForm = Pick<Expense, "description" | "amount" | "category" | "date" | "notes">
+
+
+//CONFIGURACIÓN
+export type Configuracion = {
+    iibbPorcentaje: number
+    validezPresupuestoDias: number
+}

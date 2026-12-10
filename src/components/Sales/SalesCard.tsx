@@ -23,10 +23,10 @@ export default function SalesCard({ sale }: { sale: Sale }) {
                {sale.client.name}
             </Link>
             <span className="mt-0.5 block text-xs text-stone-500 tabular-nums sm:hidden">
-               {formatDate(sale.createdAt)} · {translateType(sale.type)}
+               {formatDate(sale.fecha)} · {translateType(sale.type)}
             </span>
          </td>
-         <td className="hidden tabular-nums text-stone-600 sm:table-cell">{formatDate(sale.createdAt)}</td>
+         <td className="hidden tabular-nums text-stone-600 sm:table-cell">{formatDate(sale.fecha)}</td>
          <td className="hidden sm:table-cell">
             <span className={`badge ring-1 ${channelBadge[sale.type]}`}>
                {translateType(sale.type)}
