@@ -15,7 +15,7 @@ import { createExpense } from "../api/expensesAPI";
 import MonthYearPicker from "../components/MonthYearPicker";
 
 export default function ExpensesView() {
-   const page = pages.find((p) => p.title === "Gastos");
+   const page = pages.find((p) => p.title === "Costos fijos");
    const [isOpen, setIsOpen] = useState(false);
 
    const now = new Date();
@@ -25,6 +25,7 @@ export default function ExpensesView() {
 
    const initialValues: CreateExpenseForm = {
       description: "",
+      beneficiario: "",
       amount: 0,
       date: "",
       category: "",
@@ -60,7 +61,7 @@ export default function ExpensesView() {
    return (
       <>
          <PageHeader
-            title={page?.title ?? "Gastos"}
+            title={page?.title ?? "Costos fijos"}
             description={page?.description}
             actions={
                <>
@@ -70,7 +71,7 @@ export default function ExpensesView() {
                      className="btn btn-primary w-full sm:w-auto"
                   >
                      <PlusIcon className="size-5" />
-                     Agregar gasto
+                     Agregar costo fijo
                   </button>
                </>
             }
@@ -81,8 +82,8 @@ export default function ExpensesView() {
          <ModalComponent isOpen={isOpen} setIsOpen={setIsOpen}>
             <div>
                <ModalHeader
-                  title="Agregar gasto"
-                  description="Completá los datos para registrar el gasto."
+                  title="Agregar costo fijo"
+                  description="Completá los datos para registrar el costo fijo."
                   onClose={() => setIsOpen(false)}
                />
 

@@ -8,7 +8,7 @@ export default function ExpensesByCategory({ expenses }: Props) {
    if (!expenses || expenses.length === 0) {
       return (
          <p className="text-sm py-6 text-center text-stone-500">
-            Sin gastos este mes
+            Sin costos fijos este mes
          </p>
       );
    }

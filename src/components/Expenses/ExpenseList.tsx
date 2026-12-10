@@ -47,11 +47,13 @@ export default function ExpenseList({ date } : {date: string}) {
   const filteredExpenses = useMemo(() => {
     const q = search.trim().toLowerCase();
     if (!q) return expenses;
-    return expenses.filter((e) => (e.description ?? "").toLowerCase().includes(q));
+    return expenses.filter((e) =>
+      `${e.description ?? ""} ${e.beneficiario ?? ""}`.toLowerCase().includes(q)
+    );
   }, [expenses, search]);
 
   if (isLoading) return <Spinner />;
-  if (isError) return <p className="panel p-6 text-red-600">Error al cargar los gastos</p>;
+  if (isError) return <p className="panel p-6 text-red-600">Error al cargar los costos fijos</p>;
 
   const total = filteredExpenses.reduce((acc, e) => acc + e.amount, 0);
 
@@ -60,17 +62,17 @@ export default function ExpenseList({ date } : {date: string}) {
       <div className="panel overflow-hidden">
         <div className="flex flex-col gap-3 border-b border-stone-200 p-4 sm:flex-row sm:items-center sm:justify-between">
           <p className="text-sm text-stone-500">
-            {filteredExpenses.length} gastos ·{" "}
+            {filteredExpenses.length} costos fijos ·{" "}
             <span className="font-semibold text-stone-900 tabular-nums">{formatCurrency(total)}</span>
           </p>
-          <SearchInput value={search} onChange={setSearch} placeholder="Buscar por descripción" />
+          <SearchInput value={search} onChange={setSearch} placeholder="Buscar por concepto o beneficiario" />
         </div>
         <div className="w-full overflow-x-auto">
           <table className="data-table">
             <thead>
               <tr>
                 <th>Fecha</th>
-                <th>Descripción</th>
+                <th>Concepto</th>
                 <th>Categoría</th>
                 <th className="num">Monto</th>
                 <th className="text-right"><span className="sr-only">Acciones</span></th>
@@ -81,7 +83,7 @@ export default function ExpenseList({ date } : {date: string}) {
                 filteredExpenses.map((expense) => <ExpenseRow key={expense._id} {...expense} />)
               ) : (
                 <EmptyRow colSpan={5}>
-                  {search ? "No hay gastos que coincidan con la búsqueda" : "No hay gastos cargados en este mes"}
+                  {search ? "No hay costos fijos que coincidan con la búsqueda" : "No hay costos fijos cargados en este mes"}
                 </EmptyRow>
               )}
             </tbody>
@@ -93,8 +95,8 @@ export default function ExpenseList({ date } : {date: string}) {
         {expenseId && expenseData && (
           <>
             <ModalHeader
-              title="Editar gasto"
-              description="Actualizá los datos del gasto."
+              title="Editar costo fijo"
+              description="Actualizá los datos del costo fijo."
               onClose={() => setIsOpen(false)}
             />
             <UpdateExpenseForm expense={expenseData} setIsOpen={setIsOpen} />

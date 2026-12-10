@@ -31,7 +31,7 @@ export default function DeleteExpenseModal({expense, setIsOpen} :DeleteExpenseMo
 
    return (
       <>
-         <h2 className="text-xl font-semibold text-stone-900">Eliminar gasto</h2>
+         <h2 className="text-xl font-semibold text-stone-900">Eliminar costo fijo</h2>
          <p className="mt-1 text-[0.95rem] text-stone-500">
             ¿Está seguro que desea eliminar{" "}
             <span className="font-semibold">

@@ -12,6 +12,9 @@ export default function ExpenseRow(expense: Expense) {
          <td className="tabular-nums text-stone-600">{formatYMD(expense.date)}</td>
          <td className="!whitespace-normal min-w-56">
             <span className="font-medium text-stone-900">{expense.description}</span>
+            {expense.beneficiario && (
+               <span className="block text-xs text-stone-500">{expense.beneficiario}</span>
+            )}
             {expense.notes && (
                <span className="block text-xs text-stone-500">{expense.notes}</span>
             )}
