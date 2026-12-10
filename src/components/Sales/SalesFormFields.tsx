@@ -10,8 +10,9 @@ type SalesFormFieldsProps = {
    setDto: React.Dispatch<React.SetStateAction<number>>;
    setType: React.Dispatch<React.SetStateAction<SaleType>>;
    fecha: string;
+   maxFecha: string;
    setFecha: React.Dispatch<React.SetStateAction<string>>;
-   errors: { client: string; dto: string; type: string };
+   errors: { client: string; dto: string; type: string; fecha: string };
 };
 
 export default function SalesFormFields({
@@ -20,6 +21,7 @@ export default function SalesFormFields({
    setDto,
    setType,
    fecha,
+   maxFecha,
    setFecha,
    errors,
 }: SalesFormFieldsProps) {
@@ -94,10 +96,12 @@ export default function SalesFormFields({
                   <input
                      type="date"
                      id="fecha"
-                     className="field"
+                     className={`field ${errors.fecha ? "field-error" : ""}`}
                      value={fecha}
+                     max={maxFecha}
                      onChange={(e) => setFecha(e.target.value)}
                   />
+                  {errors.fecha && <p className="field-error-text">{errors.fecha}</p>}
                </div>
                <div className="flex flex-col gap-1.5">
                   <label
