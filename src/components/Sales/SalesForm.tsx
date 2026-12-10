@@ -23,7 +23,7 @@ export default function SalesForm() {
   const [fecha, setFecha] = useState(todayStr());
   const [prodArray, setProdArray] = useState<prodArrayType[]>([]);
 
-  const emptyErrors = { client: "", dto: "", type: "", product: "" };
+  const emptyErrors = { client: "", dto: "", type: "", product: "", fecha: "" };
   const [errors, setErrors] = useState(emptyErrors);
   const [subTotal, setSubTotal] = useState(0);
   const [total, setTotal] = useState(0);
@@ -44,7 +44,8 @@ export default function SalesForm() {
     e.preventDefault();
     const newErrors = { ...emptyErrors };
 
-    if (!fecha) newErrors.client = "Debe ingresar la fecha de la venta";
+    if (!fecha) newErrors.fecha = "Debe ingresar la fecha de la venta";
+    else if (fecha > todayStr()) newErrors.fecha = "La fecha no puede ser futura";
     if (!client._id) newErrors.client = "Debe ingresar un cliente";
     if (dto >= 100 || dto < 0) newErrors.dto = "Revise el descuento";
     if (client.name === "Mercado Libre" && type !== "mercadoLibre") newErrors.type = "El cliente es Mercado Libre";
@@ -91,6 +92,7 @@ export default function SalesForm() {
           setDto={setDto}
           setType={setType}
           fecha={fecha}
+          maxFecha={todayStr()}
           setFecha={setFecha}
           errors={errors}
         />
