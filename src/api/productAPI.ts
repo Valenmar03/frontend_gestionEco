@@ -1,6 +1,6 @@
 import { isAxiosError } from "axios";
 import api from "../lib/axios";
-import { CreateProductForm, Product } from "../types";
+import { CreateProductForm, Product, StockMovement } from "../types";
 
 
 export async function createProduct(formData: CreateProductForm){
@@ -56,13 +56,32 @@ type AddStockType = {
     id: string;
     stock: number;
 }
-export async function addStock(products: AddStockType[]){
+type StockChangePayload = {
+    tipo: "recepcion" | "correccion";
+    motivo?: string;
+    items: AddStockType[];
+}
+export async function addStock(payload: StockChangePayload){
     try {
-        const { data } = await api.patch(`/products/addStock`, products)
+        const { data } = await api.patch(`/products/addStock`, payload)
         return data
     } catch (error) {
         if(isAxiosError(error) && error.response){
-            throw new Error(error.response.data)
+            const d = error.response.data
+            throw new Error(typeof d === "string" ? d : d?.errors?.[0]?.msg ?? d?.message ?? "Error al actualizar el stock")
         }
+        throw error
+    }
+}
+
+export async function getStockMovements(product?: string){
+    try {
+        const { data } = await api<StockMovement[]>(`/products/stock/movements`, { params: product ? { product } : {} })
+        return data
+    } catch (error) {
+        if(isAxiosError(error) && error.response){
+            throw new Error(error.response.data?.message ?? "Error al obtener el historial")
+        }
+        throw error
     }
 }

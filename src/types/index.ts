@@ -120,3 +120,17 @@ export type Configuracion = {
     iibbPorcentaje: number
     validezPresupuestoDias: number
 }
+
+
+//MOVIMIENTOS DE STOCK
+export type StockMovement = {
+    _id: string
+    product: string
+    productLabel: string
+    tipo: "venta" | "anulacion_venta" | "edicion_venta" | "recepcion" | "correccion"
+    cantidad: number
+    stockResultante: number
+    motivo?: string
+    usuario?: { userName?: string }
+    createdAt: string
+}
