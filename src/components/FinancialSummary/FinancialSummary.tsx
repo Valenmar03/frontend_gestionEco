@@ -1,7 +1,7 @@
 // components/FinancialSummary.tsx
 import { formatCurrency } from "../../helpers";
 import { useFinancialSummary } from "../../hooks/useFinancialSummary";
-import Spinner from "../Spinner";
+import { FinancialSummarySkeleton } from "../ui/Skeleton";
 import { ExpensesList } from "./ExpenseList";
 import { SalesList } from "./SaleList";
 import StatDisclosure from "./StatDisclosure";
@@ -26,7 +26,7 @@ export default function FinancialSummary({ date }: { date: string }) {
 
    const { data, isLoading, error } = useFinancialSummary(+month, +year);
 
-   if (isLoading) return <Spinner />;
+   if (isLoading) return <FinancialSummarySkeleton />;
    if (error || !data)
       return <p className="panel p-6 text-red-600">Error al cargar el resumen</p>;
 

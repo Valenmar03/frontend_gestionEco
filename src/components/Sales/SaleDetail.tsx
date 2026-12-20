@@ -1,7 +1,7 @@
 import { useQuery } from "@tanstack/react-query";
 import { useLocation, useNavigate, useParams } from "react-router-dom";
 import { getSaleById } from "../../api/SalesAPI";
-import Spinner from "../Spinner";
+import { SaleDetailSkeleton } from "../ui/Skeleton";
 import { formatCurrency, formatDate, translateType } from "../../helpers";
 import { channelBadge } from "./channelBadge";
 import { PrinterIcon } from "@heroicons/react/20/solid";
@@ -35,7 +35,7 @@ export default function SaleDetail() {
       }
    }, [isOpen]);
 
-   if (isLoading) return <Spinner />;
+   if (isLoading) return <SaleDetailSkeleton />;
    if (isError)
       return <p className="panel p-6 text-red-600">Error al cargar la venta</p>;
    if (sale) {

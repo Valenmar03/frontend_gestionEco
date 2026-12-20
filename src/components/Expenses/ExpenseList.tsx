@@ -9,7 +9,7 @@ import { getExpensesByMonth } from "../../api/expensesAPI";
 import { useQuery } from "@tanstack/react-query";
 import { Expense } from "../../types";
 import ExpenseRow from "./ExpenseRow";
-import Spinner from "../Spinner";
+import { TableSkeleton } from "../ui/Skeleton";
 import DeleteExpenseModal from "./DeleteExpenseModal";
 import UpdateExpenseForm from "./UpdateExpenseForm";
 
@@ -52,7 +52,19 @@ export default function ExpenseList({ date } : {date: string}) {
     );
   }, [expenses, search]);
 
-  if (isLoading) return <Spinner />;
+  if (isLoading)
+    return (
+      <TableSkeleton
+        label="Cargando costos fijos…"
+        columns={[
+          { label: "Fecha" },
+          { label: "Concepto", kind: "strong" },
+          { label: "Categoría", kind: "badge" },
+          { label: "Monto", kind: "num" },
+          { label: "", kind: "actions" },
+        ]}
+      />
+    );
   if (isError) return <p className="panel p-6 text-red-600">Error al cargar los costos fijos</p>;
 
   const total = filteredExpenses.reduce((acc, e) => acc + e.amount, 0);

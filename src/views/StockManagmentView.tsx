@@ -7,7 +7,7 @@ import { useForm } from "react-hook-form";
 import { toast } from "react-toastify";
 import { AddStockForm } from "../types";
 import MasiveStockForm from "../components/Stock/MasiveStockForm";
-import Spinner from "../components/Spinner";
+import { TableSkeleton } from "../components/ui/Skeleton";
 import { pages } from "../data";
 import { TruckIcon, ClockIcon } from "@heroicons/react/20/solid";
 import StockHistory from "../components/Stock/StockHistory";
@@ -97,7 +97,16 @@ export default function StockManagmentView() {
          />
          <div>
             {isLoading ? (
-               <Spinner />
+               <TableSkeleton
+                  label="Cargando stock…"
+                  summaryWidth="w-64 max-w-full"
+                  columns={[
+                     { label: "Producto", kind: "strong", sticky: true },
+                     { label: "Stock", kind: "num" },
+                     { label: "Estado", kind: "badge" },
+                     { label: "", kind: "button" },
+                  ]}
+               />
             ) : isError ? (
                <p className="panel p-6 text-red-600">Error al cargar los productos</p>
             ) : (

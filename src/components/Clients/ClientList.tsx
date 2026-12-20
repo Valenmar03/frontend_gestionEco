@@ -3,7 +3,7 @@ import { getClients } from "../../api/clientAPI";
 import { useEffect, useMemo, useState } from "react";
 import { Client } from "../../types";
 import { useLocation, useNavigate } from "react-router-dom";
-import Spinner from "../Spinner";
+import { TableSkeleton } from "../ui/Skeleton";
 import ClientCard from "./ClientCard";
 import ModalComponent from "../ModalComponent";
 import SearchInput from "../ui/SearchInput";
@@ -53,7 +53,21 @@ export default function ClientList() {
       [data, search]
    );
 
-   if (isLoading) return <Spinner />;
+   if (isLoading)
+      return (
+         <TableSkeleton
+            label="Cargando clientes…"
+            summaryWidth="w-24"
+            columns={[
+               { label: "Cliente", kind: "strong", sticky: true },
+               { label: "Teléfono" },
+               { label: "Dirección" },
+               { label: "Localidad" },
+               { label: "CUIL" },
+               { label: "", kind: "actions" },
+            ]}
+         />
+      );
    if (isError)
       return <p className="panel p-6 text-red-600">Error al cargar los clientes</p>;
    return (

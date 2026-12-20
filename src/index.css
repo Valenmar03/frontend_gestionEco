@@ -187,19 +187,42 @@
    }
 }
 
-@keyframes coin-flip {
-   0%,
-   100% {
-      animation-timing-function: cubic-bezier(0.5, 0, 1, 0.5);
+/* Skeletons: bloques con la forma del contenido real y un brillo que barre de izquierda a derecha */
+@layer components {
+   .skeleton {
+      @apply block rounded-md bg-stone-200/70;
+      background-image: linear-gradient(
+         90deg,
+         transparent 0%,
+         rgb(255 255 255 / 0.6) 50%,
+         transparent 100%
+      );
+      background-size: 200% 100%;
+      background-repeat: no-repeat;
+      background-position: 150% 0;
+      animation: skeleton-shimmer 1.8s cubic-bezier(0.25, 1, 0.5, 1) infinite;
    }
-   0% {
-      transform: rotateY(0deg);
+   /* Sobre fondos oscuros (barra lateral) */
+   .skeleton-on-dark {
+      @apply bg-white/10;
+      background-image: linear-gradient(
+         90deg,
+         transparent 0%,
+         rgb(255 255 255 / 0.08) 50%,
+         transparent 100%
+      );
    }
-   50% {
-      transform: rotateY(1800deg);
-      animation-timing-function: cubic-bezier(0, 0.5, 0.5, 1);
+}
+
+@keyframes skeleton-shimmer {
+   to {
+      background-position: -50% 0;
    }
-   100% {
-      transform: rotateY(3600deg);
+}
+
+@media (prefers-reduced-motion: reduce) {
+   .skeleton {
+      animation: none;
+      background-image: none;
    }
 }

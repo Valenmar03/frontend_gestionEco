@@ -9,7 +9,7 @@ import { getProducts } from "../../api/productAPI";
 import ProductCard from "./ProductCard";
 import UpdateProductForm from "./UpdateProductForm";
 import { Product } from "../../types";
-import Spinner from "../Spinner";
+import { TableSkeleton } from "../ui/Skeleton";
 import DeleteProductModal from "./DeleteProductModal";
 
 export default function ProductList() {
@@ -57,7 +57,21 @@ export default function ProductList() {
       [products, search]
    );
 
-   if (isLoading) return <Spinner />;
+   if (isLoading)
+      return (
+         <TableSkeleton
+            label="Cargando productos…"
+            summaryWidth="w-80 max-w-full"
+            columns={[
+               { label: "Producto", kind: "strong", sticky: true },
+               { label: "Costo", kind: "num" },
+               { label: "Mayorista", kind: "num" },
+               { label: "Minorista", kind: "num" },
+               { label: "Mercado Libre", kind: "num" },
+               { label: "", kind: "actions" },
+            ]}
+         />
+      );
    if (isError)
       return <p className="panel p-6 text-red-600">Error al cargar los productos</p>;
 

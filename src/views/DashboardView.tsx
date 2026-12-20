@@ -6,7 +6,13 @@ import { useFinancialSummary } from "../hooks/useFinancialSummary";
 import { getSalesByMonth } from "../api/SalesAPI";
 import { getProducts } from "../api/productAPI";
 import { formatCurrency, isLowStock } from "../helpers";
-import Spinner from "../components/Spinner";
+import {
+   BadgeListSkeleton,
+   BarsSkeleton,
+   DonutSkeleton,
+   SectionTableSkeleton,
+   StatRowSkeleton,
+} from "../components/ui/Skeleton";
 import SalesByTypeChart from "../components/Dashboard/SalesByTypeChart";
 import StockAlert from "../components/Dashboard/StockAlert";
 import RecentSales from "../components/Dashboard/RecentSales";
@@ -97,12 +103,6 @@ export default function DashboardView() {
    const lowStockCount = products?.filter((p) => isLowStock(p.stock)).length ?? 0;
 
    const ganancia = summary?.gananciaNeta ?? 0;
-   const loader = (
-      <div className="flex justify-center py-8">
-         <Spinner />
-      </div>
-   );
-
    return (
       <>
          <PageHeader
@@ -117,7 +117,7 @@ export default function DashboardView() {
          />
 
          {loadingSummary ? (
-            loader
+            <StatRowSkeleton />
          ) : (
             <div className="panel mb-6 grid grid-cols-1 gap-px overflow-hidden bg-stone-200 sm:grid-cols-2 xl:grid-cols-4 [&>*]:bg-white">
                <Stat
@@ -151,14 +151,14 @@ export default function DashboardView() {
 
          <div className="mb-6 grid grid-cols-1 gap-6 lg:grid-cols-2">
             <Section title="Ventas por canal">
-               {loadingSummary ? loader : <SalesByTypeChart salesByType={summary!.salesByType!} />}
+               {loadingSummary ? <DonutSkeleton /> : <SalesByTypeChart salesByType={summary!.salesByType!} />}
             </Section>
 
             <Section
                title={`Stock bajo${lowStockCount > 0 ? ` (${lowStockCount})` : ""}`}
                action={{ to: "/stock-management", label: "Control de stock" }}
             >
-               {loadingProducts ? loader : <StockAlert products={products ?? []} />}
+               {loadingProducts ? <BadgeListSkeleton /> : <StockAlert products={products ?? []} />}
             </Section>
          </div>
 
@@ -167,14 +167,23 @@ export default function DashboardView() {
                title="Últimas ventas del mes"
                action={{ to: "/sales", label: "Ver todas" }}
             >
-               {loadingSales ? loader : <RecentSales sales={sales ?? []} />}
+               {loadingSales ? (
+                  <SectionTableSkeleton
+                     columns={[
+                        { label: "Cliente", kind: "strong" },
+                        { label: "Canal", kind: "badge" },
+                        { label: "Total", kind: "num" },
+                        { label: "Fecha", kind: "num" },
+                     ]}
+                  />
+               ) : <RecentSales sales={sales ?? []} />}
             </Section>
 
             <Section
                title="Costos fijos por categoría"
                action={{ to: "/expenses", label: "Ver costos fijos" }}
             >
-               {loadingSummary ? loader : <ExpensesByCategory expenses={summary?.expenses} />}
+               {loadingSummary ? <BarsSkeleton /> : <ExpensesByCategory expenses={summary?.expenses} />}
             </Section>
          </div>
       </>

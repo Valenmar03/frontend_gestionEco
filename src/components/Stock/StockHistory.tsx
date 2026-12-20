@@ -1,6 +1,6 @@
 import { useQuery } from "@tanstack/react-query";
 import { getStockMovements } from "../../api/productAPI";
-import Spinner from "../Spinner";
+import { InlineTableSkeleton } from "../ui/Skeleton";
 import EmptyRow from "../ui/EmptyRow";
 import type { StockMovement } from "../../types";
 
@@ -28,7 +28,22 @@ export default function StockHistory() {
       queryFn: () => getStockMovements(),
    });
 
-   if (isLoading) return <Spinner />;
+   if (isLoading)
+      return (
+         <InlineTableSkeleton
+            label="Cargando historial…"
+            className="mt-4"
+            columns={[
+               { label: "Fecha" },
+               { label: "Producto", kind: "strong" },
+               { label: "Tipo" },
+               { label: "Cantidad", kind: "num" },
+               { label: "Stock", kind: "num" },
+               { label: "Motivo" },
+               { label: "Usuario" },
+            ]}
+         />
+      );
    if (isError) return <p className="text-red-600">Error al cargar el historial</p>;
 
    return (

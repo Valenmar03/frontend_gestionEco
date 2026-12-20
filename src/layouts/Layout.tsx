@@ -9,7 +9,7 @@ import {
    HomeIcon,
 } from "@heroicons/react/20/solid";
 import { useAuth } from "../hooks/useAuth";
-import Spinner from "../components/Spinner";
+import { AppShellSkeleton } from "../components/ui/Skeleton";
 import { useEffect, useState } from "react";
 
 export default function Layout() {
@@ -50,12 +50,7 @@ export default function Layout() {
    };
 
    if (isError) return <Navigate to="/auth/login" />;
-   if (isLoading)
-      return (
-         <div className="flex items-center justify-center h-screen w-full">
-            <Spinner />
-         </div>
-      );
+   if (isLoading) return <AppShellSkeleton />;
 
    const toggleMenu = () => {
       if (isMobile) {

@@ -1,6 +1,6 @@
 import { useQuery } from "@tanstack/react-query";
 import { getSalesByMonth } from "../../api/SalesAPI";
-import Spinner from "../Spinner";
+import { TableSkeleton } from "../ui/Skeleton";
 import SalesCard from "./SalesCard";
 import SearchInput from "../ui/SearchInput";
 import EmptyRow from "../ui/EmptyRow";
@@ -26,7 +26,20 @@ export default function SalesList() {
       [data, search]
    );
 
-   if (isLoading) return <Spinner />;
+   if (isLoading)
+      return (
+         <TableSkeleton
+            label="Cargando ventas…"
+            columns={[
+               { label: "Cliente", kind: "strong", sticky: true },
+               { label: "Fecha", responsive: "hidden sm:table-cell" },
+               { label: "Canal", kind: "badge", responsive: "hidden sm:table-cell" },
+               { label: "Productos", responsive: "hidden md:table-cell" },
+               { label: "Total neto", kind: "num", responsive: "hidden md:table-cell" },
+               { label: "Total bruto", kind: "num" },
+            ]}
+         />
+      );
    if (isError)
       return <p className="panel p-6 text-red-600">Error al cargar las ventas</p>;
    if (data) {
