@@ -16,9 +16,14 @@ export default function SalesForm() {
   const [iva, setIva] = useState(false);
   const [dto, setDto] = useState(0);
   const [type, setType] = useState<SaleType>("wholesale");
+  const todayStr = () => {
+    const d = new Date();
+    return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+  };
+  const [fecha, setFecha] = useState(todayStr());
   const [prodArray, setProdArray] = useState<prodArrayType[]>([]);
 
-  const emptyErrors = { client: "", dto: "", type: "", product: "" };
+  const emptyErrors = { client: "", dto: "", type: "", product: "", fecha: "" };
   const [errors, setErrors] = useState(emptyErrors);
   const [subTotal, setSubTotal] = useState(0);
   const [total, setTotal] = useState(0);
@@ -39,6 +44,8 @@ export default function SalesForm() {
     e.preventDefault();
     const newErrors = { ...emptyErrors };
 
+    if (!fecha) newErrors.fecha = "Debe ingresar la fecha de la venta";
+    else if (fecha > todayStr()) newErrors.fecha = "La fecha no puede ser futura";
     if (!client._id) newErrors.client = "Debe ingresar un cliente";
     if (dto >= 100 || dto < 0) newErrors.dto = "Revise el descuento";
     if (client.name === "Mercado Libre" && type !== "mercadoLibre") newErrors.type = "El cliente es Mercado Libre";
@@ -65,6 +72,8 @@ export default function SalesForm() {
         products,
         iva,
         discount: dto,
+        // mediodía local para que la fecha no cambie de día por la zona horaria
+        fecha: new Date(`${fecha}T12:00:00`).toISOString(),
       };
       const res = await createSale(sale);
       toast.success(res);
@@ -82,6 +91,9 @@ export default function SalesForm() {
           setIva={setIva}
           setDto={setDto}
           setType={setType}
+          fecha={fecha}
+          maxFecha={todayStr()}
+          setFecha={setFecha}
           errors={errors}
         />
       </div>

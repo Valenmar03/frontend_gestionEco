@@ -4,7 +4,8 @@ import {
    CurrencyDollarIcon,
    UserGroupIcon,
    ChartBarIcon,
-   BanknotesIcon 
+   BanknotesIcon,
+   Cog6ToothIcon,
 } from "@heroicons/react/24/solid";
 
 import type { ComponentType, SVGProps } from "react";
@@ -96,5 +97,17 @@ export const pages : Page[] = [
       bgColor: "bg-monza-200",
       hoverColor: "hover:bg-monza-300",
       headerTextColor: "text-monza-800",
+   },
+   {
+      title: "Configuración",
+      url: "/settings",
+      description: "Parámetros del negocio",
+      icon: Cog6ToothIcon,
+      textColor: "text-stone-600",
+      borderColor: "border-stone-600",
+      bgFocusColor: "bg-stone-400",
+      bgColor: "bg-stone-200",
+      hoverColor: "hover:bg-stone-300",
+      headerTextColor: "text-stone-800",
    },
 ];
