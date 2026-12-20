@@ -75,9 +75,9 @@ export const pages : Page[] = [
       headerTextColor: "text-flirt-800",
    },
    {
-      title: "Gastos",
+      title: "Costos fijos",
       url: "/expenses",
-      description: "Registrá y controlá tus gastos",
+      description: "Registrá y controlá tus costos fijos",
       icon: BanknotesIcon,
       textColor: "text-caribbean-green-600",
       borderColor: "border-caribbean-green-600",

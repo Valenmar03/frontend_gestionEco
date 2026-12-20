@@ -106,13 +106,14 @@ export type SaleType = z.infer<typeof saleTypeSchema>
 export const expenseSchema = z.object({
     _id: z.string(),
     description: z.string(),
+    beneficiario: z.string().optional(),
     amount: z.number(),
     date: z.string(),
     category: z.string(),
     notes: z.string()
 })
 export type Expense = z.infer<typeof expenseSchema>
-export type CreateExpenseForm = Pick<Expense, "description" | "amount" | "category" | "date" | "notes">
+export type CreateExpenseForm = Pick<Expense, "description" | "beneficiario" | "amount" | "category" | "date" | "notes">
 
 
 //CONFIGURACIÓN

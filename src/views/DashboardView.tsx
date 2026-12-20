@@ -136,14 +136,14 @@ export default function DashboardView() {
                   value={formatCurrency(summary?.totalIngresosNetos ?? 0)}
                />
                <Stat
-                  label="Gastos"
+                  label="Costos fijos"
                   value={formatCurrency(summary?.totalGastos ?? 0)}
-                  hint={`${summary?.expenses?.length ?? 0} gastos cargados`}
+                  hint={`${summary?.expenses?.length ?? 0} costos fijos cargados`}
                />
                <Stat
                   label="Ganancia neta"
                   value={formatCurrency(ganancia)}
-                  hint="Ventas netas menos gastos"
+                  hint="Ventas netas menos costos fijos"
                   tone={ganancia >= 0 ? "positive" : "negative"}
                />
             </div>
@@ -171,8 +171,8 @@ export default function DashboardView() {
             </Section>
 
             <Section
-               title="Gastos por categoría"
-               action={{ to: "/expenses", label: "Ver gastos" }}
+               title="Costos fijos por categoría"
+               action={{ to: "/expenses", label: "Ver costos fijos" }}
             >
                {loadingSummary ? loader : <ExpensesByCategory expenses={summary?.expenses} />}
             </Section>
