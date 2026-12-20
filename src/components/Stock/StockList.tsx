@@ -1,3 +1,4 @@
+import { isLowStock } from "../../helpers";
 import { useLocation, useNavigate } from "react-router-dom";
 import { Product } from "../../types";
 import ModalComponent from "../ModalComponent";
@@ -40,7 +41,7 @@ export default function StockList({ data }: { data: Product[] }) {
       [data, search]
    );
 
-   const lowCount = (data ?? []).filter((p) => p.stock < 10).length;
+   const lowCount = (data ?? []).filter((p) => isLowStock(p.stock)).length;
 
    return (
       <>

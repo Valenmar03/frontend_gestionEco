@@ -1,4 +1,5 @@
 import { Product } from "../../types";
+import { isLowStock } from "../../helpers";
 import { useLocation, useNavigate } from "react-router-dom";
 import { AdjustmentsHorizontalIcon } from "@heroicons/react/20/solid";
 
@@ -10,7 +11,7 @@ function StockBadge({ stock }: { stock: number }) {
             Agotado
          </span>
       );
-   if (stock < 10)
+   if (isLowStock(stock))
       return (
          <span className="badge bg-amber-50 text-amber-800 ring-1 ring-amber-600/20">
             <span className="size-1.5 rounded-full bg-amber-500" aria-hidden="true" />

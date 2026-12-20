@@ -1,3 +1,4 @@
+import { parseDecimal } from "../../helpers";
 import { PlusIcon } from "@heroicons/react/20/solid";
 import { useQuery } from "@tanstack/react-query";
 import { Link } from "react-router-dom";
@@ -132,13 +133,14 @@ export default function SalesFormFields({
                   </label>
                   <div className="relative">
                      <input
-                        type="number"
+                        type="text"
+                        inputMode="decimal"
                         id="dto"
                         className={`field pr-8 ${
                            errors.dto ? "field-error" : ""
                         }`}
                         placeholder="0"
-                        onChange={(e) => setDto(+e.target.value)}
+                        onChange={(e) => setDto(parseDecimal(e.target.value) || 0)}
                      />
                      <span className="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-stone-400">
                         %

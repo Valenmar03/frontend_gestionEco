@@ -1,6 +1,6 @@
 import { useLocation, useNavigate } from "react-router-dom";
 import { Product } from "../../types";
-import { formatCurrency } from "../../helpers";
+import { formatCurrency, formatPercent } from "../../helpers";
 import RowActions from "../ui/RowActions";
 import { productLabel } from "../ui/ProductName";
 
@@ -8,7 +8,7 @@ function PriceCell({ cost, margin }: { cost: number; margin: number }) {
    return (
       <td className="num">
          <span className="text-stone-900">{formatCurrency(cost * margin + cost)}</span>
-         <span className="ml-1.5 text-xs text-stone-500">({Math.round(margin * 100)}%)</span>
+         <span className="ml-1.5 text-xs text-stone-500">({formatPercent(margin)})</span>
       </td>
    );
 }

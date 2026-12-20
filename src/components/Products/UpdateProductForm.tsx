@@ -1,3 +1,4 @@
+import { toPercentValue } from "../../helpers";
 import { useForm } from "react-hook-form";
 import { CreateProductForm, Product } from "../../types";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
@@ -17,9 +18,9 @@ export default function UpdateProductForm({
       ...product,
       revenuePercentage: { ...product.revenuePercentage },
    };
-   initialValues.revenuePercentage.mercadoLibre *= 100;
-   initialValues.revenuePercentage.retail *= 100;
-   initialValues.revenuePercentage.wholesale *= 100;
+   initialValues.revenuePercentage.mercadoLibre = toPercentValue(initialValues.revenuePercentage.mercadoLibre);
+   initialValues.revenuePercentage.retail = toPercentValue(initialValues.revenuePercentage.retail);
+   initialValues.revenuePercentage.wholesale = toPercentValue(initialValues.revenuePercentage.wholesale);
 
    const {
       register,

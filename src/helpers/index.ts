@@ -38,3 +38,28 @@ export function formatYMD(ymd: string) {
   void y;
   return `${d.padStart(2, "0")} ${MONTHS[Number(m) - 1]}`;
 }
+
+/** Umbral único de stock bajo (Inicio y Control de stock). Agotado = 0. */
+export const LOW_STOCK_THRESHOLD = 5;
+export const isLowStock = (stock: number) => stock <= LOW_STOCK_THRESHOLD;
+
+/** Convierte "3,5" o "3.5" en 3.5. Devuelve NaN si no es un número. */
+export function parseDecimal(value: string | number) {
+    if (typeof value === "number") return value;
+    const t = value.trim();
+    const clean = t.includes(",") ? t.replace(/\./g, "").replace(",", ".") : t;
+    return clean === "" ? NaN : Number(clean);
+}
+
+/** Muestra un número con coma decimal (es-AR), sin ceros de más. */
+export function formatDecimal(value: number, maxDecimals = 2) {
+    return new Intl.NumberFormat("es-AR", { maximumFractionDigits: maxDecimals }).format(value);
+}
+
+/** 0.155 -> "15,5%" */
+export function formatPercent(fraction: number, maxDecimals = 1) {
+    return `${formatDecimal(fraction * 100, maxDecimals)}%`;
+}
+
+/** Fracción -> número de porcentaje sin ruido de punto flotante (0.29 -> 29). */
+export const toPercentValue = (fraction: number) => Math.round(fraction * 100 * 1e6) / 1e6;

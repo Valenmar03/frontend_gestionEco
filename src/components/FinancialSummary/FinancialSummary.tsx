@@ -83,9 +83,9 @@ export default function FinancialSummary({ date }: { date: string }) {
                </div>
             </StatDisclosure>
 
-            <StatDisclosure title="Cantidad de ventas" value={cantVentas} format={false}>
+            <StatDisclosure title="Ventas del mes" value={totalIngresosBrutos}>
                <ul className="list-disc pl-5">
-                  <li>Total de ventas: <b>{cantVentas}</b></li>
+                  <li>Cantidad de ventas: <b>{cantVentas}</b></li>
                   <li>
                      Ticket promedio:{" "}
                      <b>{formatCurrency(cantVentas ? totalIngresosBrutos / cantVentas : 0)}</b>

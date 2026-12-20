@@ -1,3 +1,4 @@
+import { formatDecimal } from "../../helpers";
 import type { Expense } from "../../types";
 import { formatCurrency } from "../../helpers";
 
@@ -33,7 +34,7 @@ export default function ExpensesByCategory({ expenses }: Props) {
                      <span className="font-medium text-stone-900 tabular-nums">
                         {formatCurrency(amount)}
                         <span className="text-stone-500 font-normal ml-1">
-                           ({pct.toFixed(0)}%)
+                           ({formatDecimal(pct, 0)}%)
                         </span>
                      </span>
                   </div>

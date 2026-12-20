@@ -1,5 +1,6 @@
 import { FieldErrors, UseFormRegister } from "react-hook-form";
 import { CreateProductForm } from "../../types";
+import { parseDecimal } from "../../helpers";
 
 type ProductFormProps = {
    errors: FieldErrors<CreateProductForm>;
@@ -98,7 +99,8 @@ export default function ProductFormFields({
                      {label}
                   </label>
                   <input
-                     type="number"
+                     type="text"
+                     inputMode="decimal"
                      id={key}
                      placeholder={`Ej.: 100`}
                      className={`field ${
@@ -109,9 +111,9 @@ export default function ProductFormFields({
                      {...register(
                         `revenuePercentage.${key}` as `revenuePercentage.${typeof key}`,
                         {
-                           valueAsNumber: true,
+                           setValueAs: (v: string | number) => parseDecimal(v),
                            validate: (value: number) =>
-                              value > 0 || "El valor debe ser mayor a 0",
+                              (Number.isFinite(value) && value > 0) || "Ingresá un número mayor a 0 (podés usar coma)",
                         }
                      )}
                   />

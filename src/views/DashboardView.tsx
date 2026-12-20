@@ -5,7 +5,7 @@ import { useQuery } from "@tanstack/react-query";
 import { useFinancialSummary } from "../hooks/useFinancialSummary";
 import { getSalesByMonth } from "../api/SalesAPI";
 import { getProducts } from "../api/productAPI";
-import { formatCurrency } from "../helpers";
+import { formatCurrency, isLowStock } from "../helpers";
 import Spinner from "../components/Spinner";
 import SalesByTypeChart from "../components/Dashboard/SalesByTypeChart";
 import StockAlert from "../components/Dashboard/StockAlert";
@@ -94,7 +94,7 @@ export default function DashboardView() {
       ? Object.values(summary.salesByType).reduce((acc, { qty }) => acc + qty, 0)
       : 0;
 
-   const lowStockCount = products?.filter((p) => p.stock <= 5).length ?? 0;
+   const lowStockCount = products?.filter((p) => isLowStock(p.stock)).length ?? 0;
 
    const ganancia = summary?.gananciaNeta ?? 0;
    const loader = (

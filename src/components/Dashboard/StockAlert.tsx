@@ -1,13 +1,13 @@
 import type { Product } from "../../types";
 import { CheckCircleIcon } from "@heroicons/react/24/outline";
+import { isLowStock } from "../../helpers";
 
-const LOW_STOCK_THRESHOLD = 5;
 
 type Props = { products: Product[] };
 
 export default function StockAlert({ products }: Props) {
    const sorted = [...products].sort((a, b) => a.stock - b.stock);
-   const lowStock = sorted.filter((p) => p.stock <= LOW_STOCK_THRESHOLD);
+   const lowStock = sorted.filter((p) => isLowStock(p.stock));
 
    const label = (p: Product) =>
       `${p.type} x ${p.weight} ${p.haveWeight ? "kg" : "mL"}`;
