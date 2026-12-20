@@ -9,7 +9,8 @@ import { AddStockForm } from "../types";
 import MasiveStockForm from "../components/Stock/MasiveStockForm";
 import Spinner from "../components/Spinner";
 import { pages } from "../data";
-import { TruckIcon } from "@heroicons/react/20/solid";
+import { TruckIcon, ClockIcon } from "@heroicons/react/20/solid";
+import StockHistory from "../components/Stock/StockHistory";
 import PageHeader from "../components/ui/PageHeader";
 import ModalHeader from "../components/ui/ModalHeader";
 import SearchInput from "../components/ui/SearchInput";
@@ -17,6 +18,7 @@ import SearchInput from "../components/ui/SearchInput";
 export default function StockManagmentView() {
    const page = pages.filter((page) => page.title === "Control de stock")[0];
    const [isOpen, setIsOpen] = useState(false);
+   const [historyOpen, setHistoryOpen] = useState(false);
    const [search, setSearch] = useState("");
 
    const { data, isError, isLoading } = useQuery({
@@ -39,6 +41,7 @@ export default function StockManagmentView() {
          toast.success(message);
          setIsOpen(false);
          queryClient.invalidateQueries({ queryKey: ["products"] });
+         queryClient.invalidateQueries({ queryKey: ["stock-movements"] });
          reset();
       },
       onError: (error) => {
@@ -47,11 +50,14 @@ export default function StockManagmentView() {
    });
 
    const handleForm = (formData: AddStockForm) => {
-      const products = Object.keys(formData).map((key) => ({
-         id: key,
-         stock: formData[key],
-      }));
-      mutate(products);
+      const items = Object.keys(formData)
+         .map((key) => ({ id: key, stock: Number(formData[key]) }))
+         .filter((i) => i.stock > 0);
+      if (items.length === 0) {
+         toast.info("Ingresá al menos una cantidad");
+         return;
+      }
+      mutate({ tipo: "recepcion", items });
    };
 
    const filteredProducts = useMemo(
@@ -70,6 +76,14 @@ export default function StockManagmentView() {
             title={page.title}
             description="Unidades disponibles de cada presentación"
             actions={
+               <>
+               <button
+                  onClick={() => setHistoryOpen(true)}
+                  className="btn btn-secondary w-full sm:w-auto"
+               >
+                  <ClockIcon className="size-5 text-stone-500" />
+                  Historial
+               </button>
                <button
                   onClick={() => setIsOpen(true)}
                   disabled={isLoading || isError}
@@ -78,6 +92,7 @@ export default function StockManagmentView() {
                   <TruckIcon className="size-5" />
                   Cargar pedido recibido
                </button>
+               </>
             }
          />
          <div>
@@ -89,6 +104,14 @@ export default function StockManagmentView() {
                data && <StockList data={data} />
             )}
          </div>
+         <ModalComponent isOpen={historyOpen} setIsOpen={setHistoryOpen}>
+            <ModalHeader
+               title="Historial de movimientos"
+               description="Últimos cambios de stock: ventas, pedidos recibidos y correcciones."
+               onClose={() => setHistoryOpen(false)}
+            />
+            <StockHistory />
+         </ModalComponent>
          <ModalComponent isOpen={isOpen} setIsOpen={setIsOpen}>
             <ModalHeader
                title="Cargar pedido recibido"
